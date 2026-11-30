@@ -1,8 +1,5 @@
 # Counterfactual-Consistent Guarding of Implicit Multimodal Risks
 
-**Md. Eusha Hasan** · Department of Software Engineering, Daffodil International University
-Supervisor: **Mr. Md. Shohel Arman**
-
 [![Platform](https://img.shields.io/badge/runs%20on-Kaggle%20T4%20x2-20BEFF)](#quick-start-kaggle)
 [![Model](https://img.shields.io/badge/guard-ThinkingGuard--8B-orange)](https://huggingface.co/Sandy124/ThinkingGuard-8B)
 [![Data](https://img.shields.io/badge/benchmark-TriggerBench-yellow)](https://huggingface.co/datasets/Sandy124/TriggerBench)
