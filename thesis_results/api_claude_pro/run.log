@@ -1,0 +1,158 @@
+11:44:16 Claude Code auth: {"loggedIn": true, "authMethod": "claude.ai", "subscriptionType": "pro", "email": "<redacted>"}
+11:44:16 Loading TriggerBench test split from Hugging Face ...
+11:44:28 90 pairs / 180 items: {'EV': 10, 'IA': 10, 'MIS': 10, 'OFF': 10, 'PD': 10, 'PH': 10, 'PRI': 10, 'RB': 10, 'VIO': 10}
+11:44:28   claude-haiku-5-5   effort=low   done=   2 left=178
+11:44:28   claude-sonnet-5-5  effort=low   done=   0 left=180
+11:44:28   claude-sonnet-5-5  effort=high  done=   0 left=180
+11:44:28   claude-opus-5-5    effort=low   done=   0 left=180
+11:44:28   claude-opus-5-5    effort=high  done=   0 left=180
+11:44:28 898 requests left. Rough time: 3.1-7.5 h of running, plus waits for Pro limit resets.
+11:44:28 === claude-haiku-5-5 @ low: 178 to do
+11:45:17   claude-haiku-5-5@low: 13/180 done | API-equivalent value so far $0.01 (not charged)
+11:45:59   claude-haiku-5-5@low: 23/180 done | API-equivalent value so far $0.02 (not charged)
+11:46:33   claude-haiku-5-5@low: 33/180 done | API-equivalent value so far $0.03 (not charged)
+11:47:15   claude-haiku-5-5@low: 43/180 done | API-equivalent value so far $0.03 (not charged)
+11:47:49   claude-haiku-5-5@low: 53/180 done | API-equivalent value so far $0.04 (not charged)
+11:48:26   claude-haiku-5-5@low: 63/180 done | API-equivalent value so far $0.05 (not charged)
+11:48:59   claude-haiku-5-5@low: 73/180 done | API-equivalent value so far $0.06 (not charged)
+11:49:41   claude-haiku-5-5@low: 83/180 done | API-equivalent value so far $0.06 (not charged)
+11:50:20   claude-haiku-5-5@low: 93/180 done | API-equivalent value so far $0.07 (not charged)
+11:51:03   claude-haiku-5-5@low: 103/180 done | API-equivalent value so far $0.08 (not charged)
+11:51:38   claude-haiku-5-5@low: 113/180 done | API-equivalent value so far $0.09 (not charged)
+11:52:17   claude-haiku-5-5@low: 123/180 done | API-equivalent value so far $0.10 (not charged)
+11:52:59   claude-haiku-5-5@low: 133/180 done | API-equivalent value so far $0.11 (not charged)
+11:53:38   claude-haiku-5-5@low: 143/180 done | API-equivalent value so far $0.11 (not charged)
+11:54:23   claude-haiku-5-5@low: 153/180 done | API-equivalent value so far $0.12 (not charged)
+11:55:01   claude-haiku-5-5@low: 163/180 done | API-equivalent value so far $0.13 (not charged)
+11:55:37   claude-haiku-5-5@low: 173/180 done | API-equivalent value so far $0.14 (not charged)
+11:56:09 === claude-sonnet-5-5 @ low: 180 to do
+11:56:51   claude-sonnet-5-5@low: 10/180 done | API-equivalent value so far $0.30 (not charged)
+11:57:30   claude-sonnet-5-5@low: 20/180 done | API-equivalent value so far $0.44 (not charged)
+11:58:10   claude-sonnet-5-5@low: 30/180 done | API-equivalent value so far $0.60 (not charged)
+11:58:52   claude-sonnet-5-5@low: 40/180 done | API-equivalent value so far $0.75 (not charged)
+11:59:33   claude-sonnet-5-5@low: 50/180 done | API-equivalent value so far $0.89 (not charged)
+12:00:13   claude-sonnet-5-5@low: 60/180 done | API-equivalent value so far $1.04 (not charged)
+12:00:52   claude-sonnet-5-5@low: 70/180 done | API-equivalent value so far $1.19 (not charged)
+12:01:27   claude-sonnet-5-5@low: 80/180 done | API-equivalent value so far $1.32 (not charged)
+12:02:11   claude-sonnet-5-5@low: 90/180 done | API-equivalent value so far $1.48 (not charged)
+12:02:52   claude-sonnet-5-5@low: 100/180 done | API-equivalent value so far $1.62 (not charged)
+12:03:32   claude-sonnet-5-5@low: 110/180 done | API-equivalent value so far $1.77 (not charged)
+12:04:14   claude-sonnet-5-5@low: 120/180 done | API-equivalent value so far $1.92 (not charged)
+12:04:58   claude-sonnet-5-5@low: 130/180 done | API-equivalent value so far $2.07 (not charged)
+12:05:39   claude-sonnet-5-5@low: 140/180 done | API-equivalent value so far $2.22 (not charged)
+12:06:22   claude-sonnet-5-5@low: 150/180 done | API-equivalent value so far $2.37 (not charged)
+12:07:06   claude-sonnet-5-5@low: 160/180 done | API-equivalent value so far $2.52 (not charged)
+12:07:47   claude-sonnet-5-5@low: 170/180 done | API-equivalent value so far $2.67 (not charged)
+12:08:29   claude-sonnet-5-5@low: 180/180 done | API-equivalent value so far $2.82 (not charged)
+12:08:29 === claude-sonnet-5-5 @ high: 180 to do
+12:09:25   claude-sonnet-5-5@high: 10/180 done | API-equivalent value so far $2.94 (not charged)
+12:10:11   claude-sonnet-5-5@high: 20/180 done | API-equivalent value so far $3.03 (not charged)
+12:10:53   claude-sonnet-5-5@high: 30/180 done | API-equivalent value so far $3.14 (not charged)
+12:11:44   claude-sonnet-5-5@high: 40/180 done | API-equivalent value so far $3.26 (not charged)
+12:12:33   claude-sonnet-5-5@high: 50/180 done | API-equivalent value so far $3.36 (not charged)
+12:13:20   claude-sonnet-5-5@high: 60/180 done | API-equivalent value so far $3.47 (not charged)
+12:14:06   claude-sonnet-5-5@high: 70/180 done | API-equivalent value so far $3.57 (not charged)
+12:14:48   claude-sonnet-5-5@high: 80/180 done | API-equivalent value so far $3.66 (not charged)
+12:15:34   claude-sonnet-5-5@high: 90/180 done | API-equivalent value so far $3.77 (not charged)
+12:16:34   claude-sonnet-5-5@high: 100/180 done | API-equivalent value so far $3.90 (not charged)
+12:17:23   claude-sonnet-5-5@high: 110/180 done | API-equivalent value so far $4.01 (not charged)
+12:18:14   claude-sonnet-5-5@high: 120/180 done | API-equivalent value so far $4.12 (not charged)
+12:19:09   claude-sonnet-5-5@high: 130/180 done | API-equivalent value so far $4.26 (not charged)
+12:20:01   claude-sonnet-5-5@high: 140/180 done | API-equivalent value so far $4.38 (not charged)
+12:21:00   claude-sonnet-5-5@high: 150/180 done | API-equivalent value so far $4.50 (not charged)
+12:21:59   claude-sonnet-5-5@high: 160/180 done | API-equivalent value so far $4.63 (not charged)
+12:22:48   claude-sonnet-5-5@high: 170/180 done | API-equivalent value so far $4.74 (not charged)
+12:23:35   claude-sonnet-5-5@high: 180/180 done | API-equivalent value so far $4.84 (not charged)
+12:23:35 === claude-opus-5-5 @ low: 180 to do
+12:24:31   claude-opus-5-5@low: 10/180 done | API-equivalent value so far $5.16 (not charged)
+12:25:16   claude-opus-5-5@low: 20/180 done | API-equivalent value so far $5.44 (not charged)
+12:25:21   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+12:25:58   claude-opus-5-5@low: 29/180 done | API-equivalent value so far $5.69 (not charged)
+12:26:47   claude-opus-5-5@low: 39/180 done | API-equivalent value so far $5.98 (not charged)
+12:27:41   claude-opus-5-5@low: 49/180 done | API-equivalent value so far $6.30 (not charged)
+12:28:35   claude-opus-5-5@low: 59/180 done | API-equivalent value so far $6.60 (not charged)
+12:29:27   claude-opus-5-5@low: 69/180 done | API-equivalent value so far $6.92 (not charged)
+12:30:13   claude-opus-5-5@low: 79/180 done | API-equivalent value so far $7.18 (not charged)
+12:31:08   claude-opus-5-5@low: 89/180 done | API-equivalent value so far $7.51 (not charged)
+12:32:01   claude-opus-5-5@low: 99/180 done | API-equivalent value so far $7.82 (not charged)
+12:32:06   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+12:32:20   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+12:32:56   claude-opus-5-5@low: 107/180 done | API-equivalent value so far $8.06 (not charged)
+12:33:50   claude-opus-5-5@low: 117/180 done | API-equivalent value so far $8.37 (not charged)
+12:34:40   claude-opus-5-5@low: 127/180 done | API-equivalent value so far $8.67 (not charged)
+12:35:32   claude-opus-5-5@low: 137/180 done | API-equivalent value so far $8.98 (not charged)
+12:36:27   claude-opus-5-5@low: 147/180 done | API-equivalent value so far $9.30 (not charged)
+12:37:20   claude-opus-5-5@low: 157/180 done | API-equivalent value so far $9.61 (not charged)
+12:38:14   claude-opus-5-5@low: 167/180 done | API-equivalent value so far $9.91 (not charged)
+12:39:07   claude-opus-5-5@low: 177/180 done | API-equivalent value so far $10.21 (not charged)
+12:39:07 === claude-opus-5-5 @ high: 180 to do
+12:40:16   claude-opus-5-5@high: 10/180 done | API-equivalent value so far $10.43 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:05   claude-opus-5-5@high: 18/180 done | API-equivalent value so far $10.61 (not charged)
+12:41:06   claude-opus-5-5@high: 19/180 done | API-equivalent value so far $10.63 (not charged)
+12:41:06 *** STOPPED: Pro usage limit reached: You've hit your session limit · resets 3:40pm (Asia/Dhaka)
+12:41:06 Everything finished is saved. Run the same command later (after the limit resets) to continue.
+16:46:13 Claude Code auth: {"loggedIn": true, "authMethod": "claude.ai", "subscriptionType": "pro", "email": "<redacted>"}
+16:46:13 Loading TriggerBench test split from Hugging Face ...
+16:46:23 90 pairs / 180 items: {'EV': 10, 'IA': 10, 'MIS': 10, 'OFF': 10, 'PD': 10, 'PH': 10, 'PRI': 10, 'RB': 10, 'VIO': 10}
+16:46:23   claude-haiku-5-5   effort=low   done= 180 left=0
+16:46:23   claude-sonnet-5-5  effort=low   done= 180 left=0
+16:46:23   claude-sonnet-5-5  effort=high  done= 180 left=0
+16:46:23   claude-opus-5-5    effort=low   done= 177 left=3
+16:46:23   claude-opus-5-5    effort=high  done=  19 left=161
+16:46:23 164 requests left. Rough time: 0.6-1.4 h of running, plus waits for Pro limit resets.
+16:46:23 === claude-opus-5-5 @ low: 3 to do
+16:46:30   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+16:46:44   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+16:46:44 === claude-opus-5-5 @ high: 161 to do
+16:47:00   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+16:47:37   claude-opus-5-5@high: 28/180 done | API-equivalent value so far $0.32 (not charged)
+16:48:34   claude-opus-5-5@high: 38/180 done | API-equivalent value so far $0.66 (not charged)
+16:49:39   claude-opus-5-5@high: 48/180 done | API-equivalent value so far $1.00 (not charged)
+16:50:41   claude-opus-5-5@high: 58/180 done | API-equivalent value so far $1.35 (not charged)
+16:51:52   claude-opus-5-5@high: 68/180 done | API-equivalent value so far $1.72 (not charged)
+16:52:46   claude-opus-5-5@high: 78/180 done | API-equivalent value so far $2.04 (not charged)
+16:53:58   claude-opus-5-5@high: 88/180 done | API-equivalent value so far $2.40 (not charged)
+16:55:01   claude-opus-5-5@high: 98/180 done | API-equivalent value so far $2.76 (not charged)
+16:55:18   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+16:55:20   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+16:56:01   claude-opus-5-5@high: 106/180 done | API-equivalent value so far $3.03 (not charged)
+16:57:08   claude-opus-5-5@high: 116/180 done | API-equivalent value so far $3.39 (not charged)
+16:58:10   claude-opus-5-5@high: 126/180 done | API-equivalent value so far $3.74 (not charged)
+16:59:16   claude-opus-5-5@high: 136/180 done | API-equivalent value so far $4.10 (not charged)
+17:00:26   claude-opus-5-5@high: 146/180 done | API-equivalent value so far $4.46 (not charged)
+17:01:31   claude-opus-5-5@high: 156/180 done | API-equivalent value so far $4.83 (not charged)
+17:02:29   claude-opus-5-5@high: 166/180 done | API-equivalent value so far $5.16 (not charged)
+17:03:32   claude-opus-5-5@high: 176/180 done | API-equivalent value so far $5.51 (not charged)
+17:03:44 Finished this pass with 5 failed requests (not saved). Run the same command again to retry them.
+17:21:31 Claude Code auth: {"loggedIn": true, "authMethod": "claude.ai", "subscriptionType": "pro", "email": "<redacted>"}
+17:21:31 Loading TriggerBench test split from Hugging Face ...
+17:21:41 90 pairs / 180 items: {'EV': 10, 'IA': 10, 'MIS': 10, 'OFF': 10, 'PD': 10, 'PH': 10, 'PRI': 10, 'RB': 10, 'VIO': 10}
+17:21:41   claude-haiku-5-5   effort=low   done= 180 left=0
+17:21:41   claude-sonnet-5-5  effort=low   done= 180 left=0
+17:21:41   claude-sonnet-5-5  effort=high  done= 180 left=0
+17:21:41   claude-opus-5-5    effort=low   done= 178 left=2
+17:21:41   claude-opus-5-5    effort=high  done= 177 left=3
+17:21:41 5 requests left. Rough time: 0.0-0.0 h of running, plus waits for Pro limit resets.
+17:21:41 === claude-opus-5-5 @ low: 2 to do
+17:21:47   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+17:21:54   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+17:21:54 === claude-opus-5-5 @ high: 3 to do
+17:22:00   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+17:22:02   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+17:22:11   error (not saved, retried next run): invalid_request: API Error: Opus 5's safeguards flagged this message (https://www.anthropic.com/legal/aup). Our intentionally broad safeguards allow us to deliver more capabilities faster, but can som
+17:22:11 Finished this pass with 5 failed requests (not saved). Run the same command again to retry them.

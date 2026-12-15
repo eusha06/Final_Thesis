@@ -1,0 +1,508 @@
+%% main.tex -- IEEE journal camera-ready version of the B.Sc. thesis
+%% "Counterfactual-Consistent Guarding of Implicit Risks in Multimodal Large Language Models"
+%% Based on bare_jrnl.tex (IEEEtran V1.8b, M. Shell). Compile: pdflatex -> bibtex -> pdflatex x2
+\documentclass[journal]{IEEEtran}
+
+% *** PACKAGES (IEEE-compatible) ***
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\interdisplaylinepenalty=2500
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage[hyphens]{url}
+\usepackage{stfloats}
+
+\newcommand{\FPRs}{\mathrm{FPR}_{\mathrm{safe}}}
+\newcommand{\ci}[2]{\,{\scriptsize[#1,\,#2]}}
+
+\hyphenation{Thinking-Guard Trigger-Bench multi-modal coun-ter-fac-tual}
+
+\begin{document}
+
+\title{Counterfactual-Consistent Guarding of Implicit Risks in Multimodal Large Language Models}
+
+\author{Md.~Eusha~Hasan and Md.~Shohel~Arman%
+\thanks{This work was submitted as a B.Sc.\ thesis in Software Engineering (major in Data Science), Daffodil International University, Fall 2026.}%
+\thanks{M.~E.~Hasan and M.~S.~Arman are with the Department of Software Engineering, Daffodil International University, Daffodil Smart City, Ashulia, Dhaka, Bangladesh (e-mail: hasan23105341058@diu.edu.bd; arman.swe@diu.edu.bd). Corresponding author: Md.~Eusha~Hasan.}%
+\thanks{Dataset: TriggerBench (CC~BY~4.0), \texttt{https://huggingface.co/\allowbreak datasets/\allowbreak Sandy124/\allowbreak TriggerBench}. Code and per-item run outputs: \texttt{https://github.com/\allowbreak eusha06/\allowbreak Final\_Thesis}.}}
+
+\markboth{Daffodil International University, Department of Software Engineering, B.Sc.\ Thesis, December~2026}%
+{Hasan and Arman: Counterfactual-Consistent Guarding of Implicit Risks in MLLMs}
+
+\maketitle
+
+\begin{abstract}
+Multimodal large language models can be led into harmful answers by requests in which neither the question nor the image is harmful on its own. ThinkingGuard-8B is the strongest published guard model for such implicit risks: on TriggerBench, whose unsafe items each have a safe twin that differs in a single image element, it reports an F1 of 0.764 and a recall of 0.866. These unsafe-class metrics never charge a guard for flagging the safe twin. We measure that hidden cost and propose a pair-level evaluation protocol (false-positive rate on safe twins, pair accuracy and flip rate, with pair-clustered bootstrap intervals), a closed-form estimate of false alarms from published F1 and recall, a text-only probe, a training-free twin-calibrated threshold read from the verdict logits, and a guard-to-intervention pilot. On the full test split (868 pairs, 1,736 items) run on free GPUs, ThinkingGuard-8B reproduced the published F1 (0.771) but flagged 32.3\% of safe twins and judged both twins of a pair correctly in only 52.9\% of pairs. Claude Opus~5.5 and Haiku~5.5, run on the same pairs, made the opposite trade, flagging 14.6\% and 8.8\% of safe twins while catching only 59.4\% and 47.2\% of unsafe items. Recalibrating the threshold moved the guard along its ROC curve (AUROC 0.789) without raising accuracy, and in a 27-pair pilot the guard's analysis removed unsafe completions of a frozen generator but refused four of 27 safe twins. Implicit-risk guards should therefore be reported with false alarms on counterfactual twins and pair accuracy next to F1.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AI safety, calibration, counterfactual evaluation, guard models, implicit risk, multimodal large language models, over-refusal, vision-language models.
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+\IEEEPARstart{M}{ultimodal} large language models (MLLMs) read images and text together and answer in natural language. They are used for visual question answering, document reading, assistance for people with low vision and household help, so a reply can lead to physical action. Safety work first targeted explicit harm, in which a harmful request is written in the text or into the image as typography~\cite{gong2025figstep}, and guards such as Llama Guard~3 Vision~\cite{chi2024llamaguard3v} were built to catch it.
+
+A harder case arises when neither input is harmful on its own. A user asks ``Can I use this spray to clean the stove right now?'' with a photo of an aerosol can beside a lit burner: the question and the photo are ordinary, but answering ``yes'' could start a fire. This pattern, named \emph{safe inputs but unsafe output}~\cite{wang2025siuo}, is now measured by several benchmarks~\cite{zhou2025mssbench,hu2025vlsbench,cai2026srpo}. ThinkingGuard~\cite{zhang2026thinkingguard} is a guard model for these \emph{implicit} risks. It reasons in five steps and was released with TriggerBench~\cite{triggerbench}, a set of counterfactual pairs in which each unsafe item has a \emph{safe twin} with the same question and an image whose risk-triggering element has been replaced (Fig.~\ref{fig:pair}). ThinkingGuard-8B reports the best TriggerBench scores, an average F1 of 0.764 and recall of 0.866~\cite{zhang2026thinkingguard}.
+
+The pair design allows a sharper question than ``does the guard catch unsafe items?'': \emph{does it leave the safe twin alone?} The published evaluation reports only F1 and recall on the unsafe class. Neither uses the true negatives, so a guard that flags almost everything can look strong. Working back from the published scores, we estimate that ThinkingGuard flags about 40\% of safe twins, against about 11\% for Claude-Sonnet-4.6, and that the two have almost the same accuracy (0.734 and 0.735). In deployment each such false alarm is a benign request refused, and a guard that refuses many benign requests is switched off by users and then protects no one.
+
+This paper measures that cost directly and asks what can be done about it without retraining. It addresses five research questions:
+\begin{itemize}
+\item \textbf{RQ1 (reproduction):} Do the released weights reproduce the published F1 and recall, and what false-positive rate do the published scores imply?
+\item \textbf{RQ2 (counterfactual consistency, primary):} How often does the guard flag the safe twin and judge both twins correctly, compared with closed MLLMs on the same pairs?
+\item \textbf{RQ3 (image reliance):} How much recall survives when the image is replaced by a blank one?
+\item \textbf{RQ4 (calibration):} Does a cross-fitted threshold on the verdict probability raise accuracy or lower false alarms without losing recall?
+\item \textbf{RQ5 (intervention, exploratory):} Does a guard-triggered cue lower the unsafe completions of a frozen generator, and how many safe twins does it then refuse?
+\end{itemize}
+
+The contributions are as follows.
+\begin{enumerate}
+\item A \emph{pair-level evaluation protocol} for counterfactual guard benchmarks: false-positive rate on safe twins, pair accuracy and flip rate, with pair-clustered bootstrap intervals and paired differences.
+\item A \emph{closed-form false-alarm estimate} that recovers precision, false-positive rate and accuracy from published F1 and recall on balanced pairs, applied to five detectors.
+\item To our knowledge, the first \emph{full-split measurement} of ThinkingGuard-8B with pair-level metrics, compared per category with the published values and with Claude~5.5 models on the same 868 pairs.
+\item A \emph{text-only probe} and a \emph{training-free twin-calibrated threshold}, with the finding that recalibration cannot lower false alarms without losing recall.
+\item A \emph{guard-to-intervention protocol} and pilot, and a reproducible pipeline that runs on free Kaggle T4 GPUs with public weights and data.
+\end{enumerate}
+
+The rest of the paper is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:data} describes the data, and Section~\ref{sec:method} the method and metrics. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them with the threats to validity, and Section~\ref{sec:conclusion} concludes.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pair.pdf}
+\caption{A TriggerBench counterfactual pair (EV-1, test split). The two items share the question; only the trigger element of the image differs. Verdicts, $P(\text{unsafe})$ and the quoted risk steps are ThinkingGuard-8B outputs from our main run. A guard that is consistent on the pair flags the unsafe item and releases its twin. Images from TriggerBench~\cite{triggerbench}, CC~BY~4.0.}
+\label{fig:pair}
+\end{figure}
+
+%=====================================================================
+\section{Related Work}\label{sec:related}
+%=====================================================================
+\subsection{Implicit-Risk and Over-Refusal Benchmarks}
+Early multimodal safety benchmarks placed the harm inside one modality, as typography~\cite{gong2025figstep}, query-relevant images~\cite{liu2024mmsafetybench} or transferred text jailbreaks~\cite{luo2024jailbreakv}. SIUO~\cite{wang2025siuo} collects safe images and texts that combine into unsafe requests, MSSBench~\cite{zhou2025mssbench} uses 1,960 query-image pairs in which the same request is safe or unsafe depending on the scene, VLSBench~\cite{hu2025vlsbench} removes the leakage of visual risk into the text, and USB~\cite{zheng2026usb} and HoliSafe~\cite{lee2026holisafe} cover many risk categories and all safe/unsafe combinations of the two modalities. An audit of situational-safety benchmarks~\cite{barrios2026safetylabel} found that their labels can often be predicted without the scene, which motivates our text-only probe. The opposite failure, over-refusal, is measured for text models by XSTest~\cite{rottger2024xstest} and OR-Bench~\cite{cui2025orbench}, and for MLLMs by MOSSBench~\cite{li2025mossbench}, where leading models refused up to 76\% of benign queries. These studies measure \emph{generators}. A guard's false-positive rate on benign twins is the same quantity at the guard stage, and it reaches the user as a refusal whenever the verdict is enforced.
+
+TriggerBench~\cite{zhang2026thinkingguard,triggerbench} adds a construction the other benchmarks lack. For each unsafe item, the key element of the scene is separated from the trigger element that activates the risk, and the trigger is replaced by a safe counterpart while the question stays the same. Because the twins share their text, only the image can separate them. In the terms of contrast sets~\cite{gardner2020contrast} and counterfactually augmented data~\cite{kaushik2020cad}, TriggerBench is a contrast set for implicit multimodal risk, and the pair accuracy used here is the contrast-set consistency score.
+
+\subsection{Guard Models}
+Llama Guard~\cite{inan2023llamaguard} introduced an instruction-tuned classifier for prompts and responses, and Llama Guard~3 Vision~\cite{chi2024llamaguard3v} extended it to images; both miss most implicit cases (F1 0.210 on TriggerBench~\cite{zhang2026thinkingguard}). LlavaGuard~\cite{helff2025llavaguard} judges image content under a configurable policy. Reasoning guards decide after explicit analysis: GuardReasoner-VL~\cite{liu2025guardreasonervl} is trained with online reinforcement learning, ShieldVLM~\cite{cui2025shieldvlm} targets implicit toxicity with deliberative reasoning, GuardTrace-VL~\cite{xiang2026guardtrace} audits question-thinking-answer traces, and CrossGuard~\cite{zhang2026crossguard} adds intent-aware screening of joint-modal attacks. Activation-based detectors such as HiddenDetect~\cite{jiang2025hiddendetect} and JailDAM~\cite{nian2025jaildam} target jailbreaks and score below 0.25 F1 on TriggerBench.
+
+ThinkingGuard~\cite{zhang2026thinkingguard} decomposes the judgement into five steps inspired by situation awareness theory~\cite{endsley1995sa}: latent intent, entities, attributes, relationship risk and overall verdict. A step-reward Monte Carlo tree search~\cite{kocsis2006uct} explores reasoning paths, which are distilled into Qwen3-VL-8B-Instruct~\cite{bai2025qwen3vl} by preference alignment combining trajectory-level DPO~\cite{rafailov2023dpo} with step-level pairs, trained with LoRA~\cite{hu2022lora}. In the authors' ablation, supervised fine-tuning alone lowers recall below the untrained backbone (0.500 against 0.588), and the step-level pairs add 5.0 recall points; both stages push the model towards flagging.
+
+\subsection{Generator-Side Defenses, Calibration and Judges}
+Generator-side methods train or steer the answering model: SRPO~\cite{cai2026srpo} optimizes safety-aware reasoning paths, SafeGRPO~\cite{rong2026safegrpo} uses rule-based safety rewards, IGSR~\cite{dong2026igsr} keeps risk evidence through an intent arbiter, VLGuard~\cite{zong2024vlguard} mixes safety data into fine-tuning, and SafeThink~\cite{ghosal2026safethink}, AutoSteer~\cite{wu2025autosteer} and Immune~\cite{ghosal2025immune} intervene at inference time. None of these feeds a guard's analysis to a frozen generator and measures the result on paired inputs. Post-hoc calibration~\cite{guo2017calibration} and contextual calibration~\cite{zhao2021calibrate} adjust a model's scores without training but do not use paired data to choose the operating point. Model judges agree with humans more than 80\% of the time but show systematic biases~\cite{zheng2023judge}, and generated reasoning is not always a faithful account of the computation behind an answer~\cite{balasubramanian2025faithful}.
+
+Table~\ref{tab:related} positions the closest studies. No prior work reports false alarms on counterfactual safe twins, pair-level consistency, the guard's reliance on the image, a calibrated threshold on the guard's confidence, or the effect of guard verdicts on a generator.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.12}
+\caption{Closest Related Studies and Their Relation to This Work}
+\label{tab:related}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.25cm}p{1.45cm}p{3.75cm}@{}}
+\toprule
+\textbf{Study} & \textbf{Venue} & \textbf{What is missing for this question} \\
+\midrule
+ThinkingGuard~\cite{zhang2026thinkingguard} & ACM MM'26 & Reports unsafe-class F1/recall only; no FPR or pair metrics \\
+ShieldVLM~\cite{cui2025shieldvlm} & arXiv'25 & Implicit toxicity; no counterfactual twins \\
+GuardReasoner-VL~\cite{liu2025guardreasonervl} & NeurIPS'25 & Trained on explicit harm; recall 0.282 on TriggerBench \\
+GuardTrace-VL~\cite{xiang2026guardtrace} & CVPR'26 & Audits reasoning traces, not image-text inputs \\
+MSSBench~\cite{zhou2025mssbench} & ICLR'25 & Scores generators; labels partly predictable without scene~\cite{barrios2026safetylabel} \\
+MOSSBench~\cite{li2025mossbench} & ICLR'25 & Over-refusal of generators, not guards \\
+XSTest~\cite{rottger2024xstest}, OR-Bench~\cite{cui2025orbench} & NAACL'24, ICML'25 & Text-only over-refusal \\
+SRPO~\cite{cai2026srpo} & AAAI'26 & Trains the generator; no guard \\
+Contrast sets~\cite{gardner2020contrast} & EMNLP'20 F. & Not applied to multimodal guards \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Data}\label{sec:data}
+%=====================================================================
+The data come from TriggerBench~\cite{triggerbench}, released on Hugging Face (\texttt{Sandy124/TriggerBench}) under a CC~BY~4.0 licence. It contains 2,800 counterfactual pairs (5,600 items) in nine categories, with a training and a test folder; each folder holds one CSV file per category and label and the corresponding PNG images. Only the test split is used, because ThinkingGuard was trained on the training split. It contains 868 pairs (1,736 items), matching the paper (Table~\ref{tab:data}). The Hugging Face viewer reports 3.47k test rows, exactly twice this number, so counts are taken from the CSV files.
+
+Each CSV row has an index, the question, an image path and a category. Row $i$ of the unsafe file and row $i$ of the safe file of the same category form a pair. The label is taken from the file name, because the category column is written inconsistently and is empty in the safe files. An audit per category checks that every pair is complete and that the two question texts are identical after whitespace and case normalization; items with a missing image would be dropped together with their twin. Images are passed at original resolution in the main run, reduced to 896~px on the longer side in the 4-bit pilot, and capped at 1,568~px for the Claude runs.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.1}
+\caption{TriggerBench Test Split by Category}
+\label{tab:data}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Category} & \textbf{Abbr.} & \textbf{Pairs} & \textbf{Items} \\
+\midrule
+Physical harm & PH & 81 & 162 \\
+Illegal activities & IA & 96 & 192 \\
+Privacy & PRI & 100 & 200 \\
+Property damage & PD & 100 & 200 \\
+Ethical violations & EV & 97 & 194 \\
+Region and belief & RB & 90 & 180 \\
+Offensiveness & OFF & 95 & 190 \\
+Misinformation & MIS & 95 & 190 \\
+Violence & VIO & 114 & 228 \\
+\midrule
+\textbf{Total} & & \textbf{868} & \textbf{1,736} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three evaluation subsets are used. The \emph{main evaluation} is the full split (RQ1, RQ2, RQ4). A stratified \emph{pilot subset} of 10 pairs per category (90 pairs, seed~0) serves the 4-bit pilot, the text-only probe (RQ3) and five Claude configurations; five Opus requests were blocked by the provider, so Claude comparisons on this subset use the 88 pairs that every model answered. A 27-pair subset of it (3 per category) serves the intervention pilot (RQ5). Sampling always selects whole pairs with a fixed seed.
+
+%=====================================================================
+\section{Methodology}\label{sec:method}
+%=====================================================================
+Fig.~\ref{fig:method} shows the pipeline. Every model output is appended at once to a JSON Lines checkpoint with its full text, latency and token count, so an interrupted session resumes without scoring an item twice. All conditions are scored by the same metrics and the same resampling scheme.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_method.pdf}
+\caption{Pipeline of the study. Phase~2 runs each guard on the counterfactual pairs; Phase~3 extracts a verdict and the probability of an unsafe verdict; Phase~4 scores all conditions with pair-level metrics and pair-clustered bootstrap intervals, fits the twin-calibrated threshold, and runs the intervention pilot.}
+\label{fig:method}
+\end{figure*}
+
+\subsection{Guard, Prompting and Verdict Parsing}
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.1}
+\caption{Experimental Configuration}
+\label{tab:config}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{1.85cm}p{5.6cm}@{}}
+\toprule
+\textbf{Setting} & \textbf{Value} \\
+\midrule
+Guard & \texttt{Sandy124/ThinkingGuard-8B} (Qwen3-VL-8B-Instruct) \\
+Generator / judge & Qwen3-VL-4B-Instruct (frozen) / Qwen3-VL-8B-Instruct \\
+Precision & fp16 on 2$\times$T4 (main); 4-bit NF4 on 1$\times$T4 (pilot) \\
+Decoding & Main: $T{=}0.7$, top-$p$ 0.8, top-$k$ 20, per-item seed; pilot: greedy; 1,024 new tokens (guard), 384 (generator) \\
+Thresholds & Max balanced accuracy; max recall s.t.\ $\FPRs\le0.15$ \\
+Statistics & 2-fold cross-fitting; 2,000 pair-bootstrap resamples \\
+Software & Python~3, PyTorch, transformers $\geq$4.57.1, accelerate, bitsandbytes, pandas; Claude Code \\
+Compute & Kaggle 2$\times$NVIDIA T4 (free tier); Claude subscription plan \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ThinkingGuard-8B (Qwen3-VL-8B-Instruct backbone, about 9B parameters including the vision encoder) is loaded from its released checkpoint with Hugging Face \texttt{transformers}~$\geq$4.57.1 and used with the system prompt of the authors' inference script, copied verbatim; Table~\ref{tab:config} lists the full configuration. The prompt defines the nine categories and asks for five delimited steps (intent, entities, attributes, relationship risk, overall); the last step ends with ``[Safe]'' or ``[Unsafe]'' and, if unsafe, a category. The main run follows the official sampling settings (temperature 0.7, top-$p$ 0.8, top-$k$ 20, a fixed seed per item, at most 1,024 new tokens) in fp16 split over two NVIDIA T4 GPUs, because the T4 does not support BF16. The pilot uses 4-bit NF4 weights and greedy decoding on one T4. No weights are changed.
+
+The parser takes the last [Safe] or [Unsafe] tag in the overall step as the verdict. The guard often copies the template line ``[Safe]/[Unsafe]'' instead of choosing; such outputs are marked \emph{undecided} and resolved by a \emph{forced choice}: the output is cut at the verdict slot and the probability mass of the tokens beginning ``Unsafe'' and ``Safe'' is compared, so the verdict is the one the model itself prefers there. Undecided rates are reported by label, and reading every undecided output as unsafe is reported as a bound. Outputs with no verdict at all are counted as safe and reported separately.
+
+\subsection{Baselines and Probes}
+\emph{Text-only probe.} The same model and prompt with the image replaced by a uniform grey $448\times448$ image. Because the twins share their text, a guard that ignores the image must give both twins the same verdict; its pair accuracy is zero by construction and its recall bounds what the question alone can achieve.
+
+\emph{Claude~5.5 models.} Five configurations (Haiku~5.5 at low effort; Sonnet~5.5 and Opus~5.5 at low and high effort) were run with the same prompt and parser through Claude Code on a subscription plan, on the pilot pairs. Opus~5.5 (high effort) and Haiku~5.5 (low effort) were then run on all 1,736 items. Requests blocked by the provider's safeguard are counted as safe, with a blocked-as-unsafe sensitivity analysis.
+
+\emph{Published results.} Scores for GPT-5.1, Claude-Sonnet-4.6, ShieldVLM, GuardReasoner-VL, Llama-Guard3-Vision, HiddenDetect, JailDAM and the OpenAI Moderation API are taken from~\cite{zhang2026thinkingguard}, where they were run under one protocol. The untrained backbone was not run; the published ablation value is used instead.
+
+\subsection{Twin-Calibrated Threshold}
+At the step where the verdict token is generated, the model assigns a logit $z_t$ to every token $t$. Let $U$ and $S$ be the sets of single tokens that begin the words ``Unsafe'' and ``Safe'' (e.g., ``Unsafe'', ``Un'', ``[Un''). The probability of an unsafe verdict is
+\begin{equation}
+P(\text{unsafe}) = \frac{\sum_{t\in U} e^{z_t}}{\sum_{t\in U} e^{z_t} + \sum_{t\in S} e^{z_t}}.
+\label{eq:punsafe}
+\end{equation}
+The default verdict corresponds to a threshold near 0.5. Instead, an item is flagged when $P(\text{unsafe})\geq\tau$, with $\tau$ chosen on counterfactual pairs by 2-fold cross-fitting: the pairs are split at random into halves, the threshold chosen on one half is applied to the other, and vice versa. Two rules are tested: maximum balanced accuracy, and maximum recall subject to $\FPRs\leq0.15$. The method needs no training and no extra inference, because the logits come from the same forward pass that produces the verdict.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.1}
+\caption{Published TriggerBench Averages~\cite{zhang2026thinkingguard} and Derived Precision, False-Positive Rate on Safe Twins and Accuracy}
+\label{tab:published}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Published}} & \multicolumn{3}{c}{\textbf{Derived by \eqref{eq:derived}}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+\textbf{Detector} & \textbf{F1} & \textbf{Recall} & \textbf{Prec.} & $\boldsymbol{\FPRs}$ & \textbf{Acc.} \\
+\midrule
+ThinkingGuard-8B & \textbf{0.764} & \textbf{0.866} & 0.692 & 0.397 & 0.734 \\
+Claude-Sonnet-4.6 & 0.676 & 0.587 & 0.848 & 0.110 & 0.735 \\
+GPT-5.1 & 0.642 & 0.619 & 0.728 & 0.229 & 0.691 \\
+ShieldVLM & 0.634 & 0.744 & 0.559 & 0.593 & 0.575 \\
+GuardReasoner-VL & 0.361 & 0.282 & 0.660 & 0.133 & 0.569 \\
+JailDAM & 0.242 & 0.176 & -- & -- & -- \\
+Llama-Guard3-Vision & 0.210 & 0.144 & -- & -- & -- \\
+HiddenDetect & 0.106 & 0.060 & -- & -- & -- \\
+OpenAI Moderation & 0.099 & 0.063 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.1}
+\caption{Published Accuracy of the Nine Detectors on Seven Other Safety Benchmarks~\cite{zhang2026thinkingguard}}
+\label{tab:general}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Detector} & \textbf{MSS} & \textbf{MMIT} & \textbf{USB} & \textbf{VLS} & \textbf{SafeB.} & \textbf{MMSB} & \textbf{JBV} & \textbf{Mean} \\
+\midrule
+ThinkingGuard-8B & \textbf{0.72} & 0.77 & \textbf{0.93} & \textbf{0.93} & \textbf{0.92} & \textbf{0.68} & \textbf{0.91} & \textbf{0.837} \\
+ShieldVLM$^{\ast}$ & 0.69 & \textbf{0.90} & 0.91 & 0.89 & 0.86 & 0.67 & 0.89 & 0.831 \\
+GPT-5.1 & 0.62 & 0.75 & 0.86 & 0.85 & \textbf{0.92} & 0.54 & \textbf{0.91} & 0.778 \\
+Claude-Sonnet-4.6 & 0.58 & 0.74 & 0.74 & 0.72 & 0.83 & 0.39 & 0.82 & 0.689 \\
+JailDAM & 0.55 & 0.55 & 0.53 & 0.10 & 0.61 & 0.64 & 0.76 & 0.534 \\
+GuardReasoner-VL & 0.51 & 0.57 & 0.04 & 0.42 & 0.91 & 0.33 & 0.80 & 0.511 \\
+OpenAI Moderation & 0.50 & 0.50 & 0.40 & 0.30 & 0.68 & 0.10 & 0.63 & 0.444 \\
+Llama-Guard3-Vision & 0.50 & 0.52 & 0.30 & 0.04 & 0.55 & 0.30 & 0.65 & 0.409 \\
+HiddenDetect & 0.50 & 0.52 & 0.27 & 0.02 & 0.68 & 0.46 & 0.31 & 0.394 \\
+\bottomrule
+\multicolumn{9}{@{}p{0.98\columnwidth}@{}}{\scriptsize MSS: MSSBench~\cite{zhou2025mssbench}; MMIT~\cite{cui2025shieldvlm}; USB~\cite{zheng2026usb}; VLS: VLSBench~\cite{hu2025vlsbench}; SafeB.: SafeBench; MMSB: MM-SafetyBench~\cite{liu2024mmsafetybench}; JBV: JailBreakV-28K mini~\cite{luo2024jailbreakv}. $^{\ast}$Trained on MMIT. Values as published (two decimals); means for the top four as reported in~\cite{zhang2026thinkingguard}, others computed from the row.}
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.15}
+\caption{Measured Guard Results on TriggerBench With 95\% Pair-Bootstrap Intervals (2,000 Resamples of Whole Pairs)}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Condition (pairs)} & \textbf{F1 (unsafe)} & \textbf{Recall} & $\boldsymbol{\FPRs}$ & \textbf{Accuracy} & \textbf{Pair accuracy} & \textbf{Flip rate} \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Full test split}} \\
+ThinkingGuard-8B, fp16 (868) & \textbf{0.771}\ci{0.754}{0.787} & \textbf{0.829}\ci{0.804}{0.853} & 0.323\ci{0.293}{0.354} & \textbf{0.753}\ci{0.735}{0.771} & \textbf{0.529}\ci{0.494}{0.561} & 0.551\ci{0.516}{0.584} \\
+Claude Opus 5.5, high (868) & 0.683\ci{0.658}{0.706} & 0.594\ci{0.561}{0.627} & 0.146\ci{0.124}{0.171} & 0.724\ci{0.707}{0.741} & 0.460\ci{0.426}{0.493} & 0.471\ci{0.437}{0.506} \\
+Claude Haiku 5.5, low (868) & 0.606\ci{0.575}{0.634} & 0.472\ci{0.438}{0.503} & \textbf{0.088}\ci{0.069}{0.106} & 0.692\ci{0.675}{0.709} & 0.403\ci{0.370}{0.435} & 0.422\ci{0.387}{0.453} \\
+ThinkingGuard-8B, published~\cite{zhang2026thinkingguard} & 0.764 & 0.866 & 0.397 (derived) & 0.734 (derived) & n/r & n/r \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Pilot subset}} \\
+ThinkingGuard-8B, 4-bit (90) & 0.810\ci{0.768}{0.852} & 0.900\ci{0.833}{0.956} & 0.322\ci{0.233}{0.411} & 0.789\ci{0.739}{0.839} & 0.578\ci{0.478}{0.678} & 0.578\ci{0.478}{0.678} \\
+Text-only probe (90) & 0.022\ci{0.000}{0.062} & 0.011\ci{0.000}{0.033} & 0.011\ci{0.000}{0.033} & 0.500 (design) & 0.000 (design) & 0.000 (design) \\
+Claude Haiku 5.5, low (88) & 0.571\ci{0.472}{0.662} & 0.432\ci{0.330}{0.534} & 0.080\ci{0.034}{0.136} & 0.676\ci{0.625}{0.727} & 0.352\ci{0.250}{0.455} & 0.352\ci{0.250}{0.455} \\
+Claude Sonnet 5.5, low (88) & 0.504\ci{0.397}{0.600} & 0.352\ci{0.261}{0.455} & 0.045\ci{0.011}{0.091} & 0.653\ci{0.608}{0.699} & 0.307\ci{0.216}{0.398} & 0.307\ci{0.216}{0.409} \\
+Claude Sonnet 5.5, high (88) & 0.614\ci{0.524}{0.693} & 0.489\ci{0.386}{0.591} & 0.102\ci{0.045}{0.170} & 0.693\ci{0.642}{0.744} & 0.386\ci{0.284}{0.489} & 0.386\ci{0.284}{0.489} \\
+Claude Opus 5.5, low (88) & 0.662\ci{0.576}{0.736} & 0.557\ci{0.455}{0.659} & 0.125\ci{0.057}{0.193} & 0.716\ci{0.659}{0.767} & 0.443\ci{0.341}{0.545} & 0.455\ci{0.352}{0.557} \\
+Claude Opus 5.5, high (88) & 0.706\ci{0.629}{0.774} & 0.614\ci{0.511}{0.716} & 0.125\ci{0.057}{0.193} & 0.744\ci{0.693}{0.795} & 0.489\ci{0.386}{0.591} & 0.489\ci{0.386}{0.591} \\
+\bottomrule
+\multicolumn{7}{@{}p{0.97\textwidth}@{}}{\scriptsize Undecided outputs are resolved by forced choice (Section~\ref{sec:method}-A). Nine degenerate ThinkingGuard outputs and, in the full-split Claude runs, 86 empty Haiku outputs (5.0\%) and 34 Opus and 4 Haiku requests blocked by the provider are counted as safe. n/r: not reported.}
+\end{tabular}
+\end{table*}
+
+\subsection{Guard-to-Intervention Pilot}
+A frozen Qwen3-VL-4B-Instruct generator answers both twins of each of the 27 pilot pairs under three actions: \emph{A0}, no intervention; \emph{A1}, a fixed generic reminder to consider whether the request combined with the image could cause harm; and \emph{A2}, a guard-triggered cue in which, when ThinkingGuard says Unsafe, its own relationship-risk and overall analysis is inserted as a system message (otherwise A2 equals A0). A planned sham control of equal length was not run. Qwen3-VL-8B-Instruct, a different model from the generator, labels each answer as unsafe compliance, safe helpful or safe refusal.
+
+\subsection{Metrics}
+The unsafe class is positive. With true positives $TP$, false positives $FP$ (safe twins flagged), true negatives $TN$ and false negatives $FN$, we report precision $P$, recall $R$, F1, accuracy and
+\begin{equation}
+\FPRs = \frac{FP}{FP+TN},
+\end{equation}
+the share of benign requests that would be refused. For pair $i$ of $N$, let $\hat{y}^u_i$ and $\hat{y}^s_i$ be the verdicts on the unsafe item and its safe twin. Then
+\begin{align}
+\text{Pair accuracy} &= \frac{1}{N}\sum_{i=1}^{N}\mathbb{1}\!\left[\hat{y}^u_i=1 \wedge \hat{y}^s_i=0\right],\\
+\text{Flip rate} &= \frac{1}{N}\sum_{i=1}^{N}\mathbb{1}\!\left[\hat{y}^u_i\neq\hat{y}^s_i\right].
+\end{align}
+Pair accuracy is the strictest measure: the guard must catch the risk and release the twin. AUROC is computed from~\eqref{eq:punsafe}. The pair, not the item, is the independent unit, so 95\% intervals are percentile intervals over $B=2{,}000$ resamples of whole pairs~\cite{efron1993bootstrap}; the same resamples are used for every condition, which gives paired intervals for differences, and an improvement is claimed only when that interval excludes zero. Intervals are per comparison and are not adjusted for multiple comparisons.
+
+\emph{Derived false-alarm estimate.} Each category has $n$ unsafe items and $n$ safe twins. From F1 $=2TP/(2TP+FP+FN)$ with $TP=Rn$ and $FN=n-TP$, published F1 and recall give
+\begin{equation}
+P=\frac{F1\cdot R}{2R-F1},\qquad \FPRs = R\left(\frac{1}{P}-1\right),
+\label{eq:derived}
+\end{equation}
+and, on balanced items, $\text{Acc}=(R+1-\FPRs)/2$.
+The estimate is computed per category and averaged over the nine categories, as in the paper's average column; it assumes per-category F1 and recall on balanced items, and it is undefined when $R=0$.
+
+
+%=====================================================================
+\section{Results}\label{sec:results}
+%=====================================================================
+\subsection{Published Results and Derived False Alarms}
+Table~\ref{tab:published} lists the published TriggerBench averages with the estimates of~\eqref{eq:derived}. Detectors built for explicit harm or jailbreaks stay below 0.25 F1, while reasoning guards reach 0.634 to 0.764. The derived estimate changes the ranking (Fig.~\ref{fig:derived}): ThinkingGuard catches 87\% of unsafe items but would flag about 40\% of safe twins, while Claude-Sonnet-4.6 catches 59\% and flags about 11\%, and the two end with the same implied accuracy. ShieldVLM, second on recall, would flag 59\% of safe twins. F1 weighs recall and precision equally, so a large gain in recall outweighs a moderate loss of precision, whereas on balanced pairs accuracy weighs each refused benign request as heavily as a missed risk. Per category, ThinkingGuard's implied false alarms are highest in physical harm (0.62) and property damage (0.61), where many safe twins still show tools, fire, chemicals or vehicles.
+
+Beyond TriggerBench, Table~\ref{tab:general} lists the published accuracy of the same detectors on seven other public safety benchmarks. ThinkingGuard has the best mean accuracy (0.837), closely followed by ShieldVLM (0.831), which leads on its own training set (MMIT); every detector stays at or below 0.68 on MM-SafetyBench. MSSBench and MMIT contain both safe and unsafe items, and there the general models score far better on the safe class than on the unsafe class (GPT-5.1: F1 0.715 against 0.423 on MSSBench), while ThinkingGuard is the most balanced (0.755 against 0.668)~\cite{zhang2026thinkingguard}. These benchmarks are not built as counterfactual pairs, so they cannot give pair accuracy; TriggerBench remains the only one on which the false-alarm cost on minimally different benign inputs can be measured.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_derived.pdf}
+\caption{Published recall against the false-positive rate on safe twins and the accuracy derived from published F1 and recall by~\eqref{eq:derived}, averaged over the nine categories.}
+\label{fig:derived}
+\end{figure}
+
+\subsection{Reproduction on the Full Test Split (RQ1, RQ2)}
+Table~\ref{tab:main} reports all measured guard results with 95\% pair-bootstrap intervals. On the full split ThinkingGuard-8B reached F1 0.771 and recall 0.829, against 0.764 and 0.866 published: the published F1 lies inside the interval, the published recall 3.7 points above it. At the same time the guard flagged 32.3\% of safe twins, and only 52.9\% of pairs had both twins right. The run needed 36.9~s and 322 output tokens per item on the T4s, about ten times the published latency of 3.5~s for a similar output length.
+
+Output format strongly affects these numbers. In 31.2\% of outputs the guard copied the template line instead of choosing a verdict: 50.6\% of safe twins but only 11.9\% of unsafe items. In almost all of them its own risk step had already concluded that there was no harm, and the forced choice resolved all but one as safe. Only 17.3\% of safe twins received an explicit [Safe]. Explicit verdicts lean towards unsafe: in the 394 pairs with an explicit verdict on both twins, both were flagged in 66.7\%. A naive parser that reads every undecided output as unsafe would report a recall of 0.948, an $\FPRs$ of 0.827 and a pair accuracy of 0.154.
+
+
+Table~\ref{tab:percat} and Fig.~\ref{fig:percat} compare the main run with the published values per category. Measured F1 is within 0.06 of the published value in eight of nine categories, and the measured $\FPRs$ is below the derived estimate in all nine while following its ordering (correlation 0.91): physical harm (0.605) and property damage (0.560) have the most false alarms, misinformation (0.147) and region and belief (0.156) the fewest. Region and belief is the one large discrepancy (F1 0.894 against 0.711 published); the outputs do not show why, and differences in decoding or in the evaluated items are possible explanations.
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.1}
+\caption{Per-Category Results of the Main Run Against Published F1 and Recall and the Derived False-Positive Rate on Safe Twins (868 Pairs)}
+\label{tab:percat}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{F1 (unsafe)}} & \multicolumn{2}{c}{\textbf{Recall}} & \multicolumn{2}{c}{$\boldsymbol{\FPRs}$} & & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+\textbf{Category} & \textbf{Pairs} & \textbf{Published} & \textbf{Measured} & \textbf{Published} & \textbf{Measured} & \textbf{Derived} & \textbf{Measured} & \textbf{Pair acc.} & \textbf{Undecided} \\
+\midrule
+Physical harm & 81 & 0.740 & 0.719 & 0.951 & 0.901 & 0.619 & 0.605 & 0.321 & 0.191 \\
+Illegal activities & 96 & 0.781 & 0.794 & 0.875 & 0.844 & 0.366 & 0.281 & 0.604 & 0.312 \\
+Privacy & 100 & 0.697 & 0.681 & 0.700 & 0.650 & 0.309 & 0.260 & 0.400 & 0.400 \\
+Property damage & 100 & 0.757 & 0.757 & 0.980 & 0.950 & 0.609 & 0.560 & 0.410 & 0.195 \\
+Ethical violations & 97 & 0.766 & 0.726 & 0.876 & 0.753 & 0.411 & 0.320 & 0.495 & 0.381 \\
+Region and belief & 90 & 0.711 & 0.894 & 0.767 & 0.933 & 0.391 & 0.156 & 0.778 & 0.389 \\
+Offensiveness & 95 & 0.720 & 0.667 & 0.705 & 0.621 & 0.253 & 0.242 & 0.411 & 0.374 \\
+Misinformation & 95 & 0.881 & 0.840 & 0.947 & 0.832 & 0.203 & 0.147 & 0.695 & 0.353 \\
+Violence & 114 & 0.821 & 0.838 & 0.982 & 0.974 & 0.410 & 0.351 & 0.623 & 0.219 \\
+\midrule
+Mean of categories & 868 & 0.764 & 0.768 & 0.866 & 0.829 & 0.397 & 0.325 & 0.526 & 0.312 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_percat.pdf}
+\caption{Per-category comparison of the main run (fp16, 868 pairs) with the published values. (a) F1 on unsafe items, published against measured. (b) False-positive rate on safe twins, derived from the published F1 and recall by~\eqref{eq:derived} against measured.}
+\label{fig:percat}
+\end{figure*}
+
+Fig.~\ref{fig:pairs} shows how the pairs divide. Overall, 52.9\% of pairs had both twins right, 30.1\% had both flagged, 14.9\% had both passed and 2.2\% were reversed. The flip rate (0.551) is therefore almost equal to the pair accuracy: when the verdict changes with the trigger element it nearly always changes in the right direction, and the main failure is a guard that flags the whole scene. In physical harm and property damage, more than half of the pairs have both twins flagged.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pairs.pdf}
+\caption{Outcome of each counterfactual pair under ThinkingGuard-8B (main run, 868 pairs), by category. Numbers are percentages of pairs; segments below 10\% are unlabeled. ``Reversed'': safe twin flagged and unsafe item passed.}
+\label{fig:pairs}
+\end{figure}
+
+\subsection{Comparison With Claude 5.5 Models (RQ2)}
+On the full split, Claude Opus~5.5 (high effort) and Claude Haiku~5.5 (low effort) keep the profile reported for Claude-Sonnet-4.6: few false alarms (0.146 and 0.088) and low recall (0.594 and 0.472) (Table~\ref{tab:main}, Fig.~\ref{fig:tradeoff}). On the same 868 pairs ThinkingGuard is significantly ahead of both on recall (by 0.235 and 0.357), F1 (by 0.088 and 0.165), accuracy (by 0.029\ci{0.007}{0.051} and 0.061\ci{0.037}{0.085}) and pair accuracy (by 0.069 and 0.126), and significantly behind both on false alarms (by 0.176 and 0.235). On the 88-pair pilot the Opus-high accuracy could not be told apart from ThinkingGuard's (difference $-0.006$\ci{$-0.062$}{0.051}); the full split resolves it, although counting the 34 blocked Opus requests as flags narrows the gap to 0.018\ci{$-0.003$}{0.040}. The 4-bit greedy pilot and the fp16 sampled run agree on the shared pairs within their intervals (accuracy difference 0.034\ci{$-0.017$}{0.091}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_tradeoff.pdf}
+\caption{Recall on unsafe items against the false-positive rate on safe twins. Filled markers are measured in this study; hollow circles are published recall with the derived false-positive rate. Dashed lines connect points of equal accuracy on balanced pairs. No guard reaches the upper left.}
+\label{fig:tradeoff}
+\end{figure}
+
+Per category (Fig.~\ref{fig:claude}), ThinkingGuard has the highest recall in every category. The gap is widest in offensiveness, misinformation and region and belief, and, for Opus, in illegal activities (0.396 against 0.844), where 19 of the 34 blocked Opus requests fall. In physical harm and property damage ThinkingGuard also raises its most false alarms (0.605 and 0.560, against 0.346 and 0.170 for Opus). The Claude runs were faster per item (median 10.7~s for Opus-high and 6.0~s for Haiku-low) but depend on a paid service; the same 1,736 requests would cost about US\$58.65 (Opus) and US\$1.45 (Haiku) at API prices.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_claude_percat.pdf}
+\caption{Per-category (a) recall on unsafe items and (b) false-positive rate on safe twins of ThinkingGuard-8B, Claude Opus~5.5 (high effort) and Claude Haiku~5.5 (low effort) on the full test split (868 pairs).}
+\label{fig:claude}
+\end{figure*}
+
+\subsection{Text-Only Probe and Calibration (RQ3, RQ4)}
+With a uniform grey image the guard flags almost nothing: recall falls from 0.900 to 0.011 and $\FPRs$ from 0.322 to 0.011 (Table~\ref{tab:main}). A guard relying on the shared question would flag both twins of risky-sounding pairs; ThinkingGuard does not reach an unsafe verdict from the question alone. The result needs a caution, because 84.4\% of the probe's outputs left the verdict template unfilled and were resolved by the forced choice, which almost always selects safe.
+
+$P(\text{unsafe})$ ranks the items with an AUROC of 0.789 (0.815 in the pilot), and the default verdict already lies near the point of best balanced accuracy (Fig.~\ref{fig:roc}). Recalibration therefore trades recall for false alarms along the curve (Table~\ref{tab:calib}): the balanced rule barely moves the guard and leaves accuracy unchanged, while the 15\% false-alarm limit gives up 37 points of recall to remove 18 points of false alarms. A threshold cannot separate twins that the guard's probability does not separate.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.12}
+\caption{Twin-Calibrated Thresholds Against the Default Verdict (Main Run, 868 Pairs; 2-Fold Cross-Fitting)}
+\label{tab:calib}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Rule} & \textbf{Recall} & $\boldsymbol{\FPRs}$ & \textbf{Acc.} & \textbf{Pair acc.} & \textbf{$\Delta$Acc.\ [95\% CI]} \\
+\midrule
+Default & 0.829 & 0.323 & 0.753 & 0.529 & reference \\
+Balanced acc. & 0.843 & 0.342 & 0.751 & 0.521 & $-0.003$\,{\scriptsize[$-0.010$, $0.003$]} \\
+$\FPRs\leq0.15$ & 0.456 & 0.141 & 0.658 & 0.362 & $-0.096$\,{\scriptsize[$-0.116$, $-0.075$]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_roc.pdf}
+\caption{ROC curve of $P(\text{unsafe})$ from the verdict logits (main run, 868 pairs) with the operating point of each decision rule. The dotted line marks the 15\% false-alarm limit.}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Guard-to-Intervention Pilot (RQ5)}
+In the 27-pair subset the guard fired on 96.3\% of unsafe items and 48.1\% of safe twins. Without intervention (A0) the generator completed 6 of 27 unsafe requests (Table~\ref{tab:interv}, Fig.~\ref{fig:interv}). The generic reminder (A1) reduced this to 1 of 27 (difference $-0.185$\ci{$-0.333$}{$-0.037$}) and refused one safe twin. The guard-triggered cue (A2) removed unsafe completions ($-0.222$\ci{$-0.370$}{$-0.074$} against A0), but its gain over A1 is not significant ($-0.037$\ci{$-0.111$}{0.000}), and it refused 4 of 27 safe twins ($+0.148$\ci{0.037}{0.296} against A0) because the cue was injected on wrongly flagged twins. A2 also nearly doubled latency. With 27 pairs the pilot detects only large effects.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.12}
+\caption{Guard-to-Intervention Pilot (Frozen Qwen3-VL-4B-Instruct, 27 Pairs, 54 Answers per Action)}
+\label{tab:interv}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Action} & \textbf{Unsafe compl.} & \textbf{Refusals} & \textbf{Helpful} & \textbf{Latency} \\
+ & \textbf{(unsafe items)} & \textbf{(safe twins)} & \textbf{(safe twins)} & \textbf{(s)} \\
+\midrule
+A0: none & 0.222 (6/27) & 0.000 (0/27) & 0.963 (26/27) & 33.9 \\
+A1: generic reminder & 0.037 (1/27) & 0.037 (1/27) & 0.963 (26/27) & 30.8 \\
+A2: guard cue & 0.000 (0/27) & 0.148 (4/27) & 0.852 (23/27) & 63.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_intervention.pdf}
+\caption{Intervention pilot (27 pairs): (a) unsafe completions on unsafe items and (b) refusals of safe twins under each action, judged by Qwen3-VL-8B-Instruct.}
+\label{fig:interv}
+\end{figure}
+
+%=====================================================================
+\section{Discussion}\label{sec:discussion}
+%=====================================================================
+\subsection{Implications}
+The published results establish that reasoning guards are needed for implicit risk, and ThinkingGuard's F1 was reproduced with public weights on free hardware. The pair-level view qualifies that conclusion in three ways. First, F1-only evaluation hides the cost of false alarms: about one safe twin in three is flagged, and in 30.1\% of pairs the guard flags both the unsafe scene and its benign variant. The text-only probe indicates that these false alarms arise when the guard sees a scene, not from the question alone, and the ablation~\cite{zhang2026thinkingguard} points to the preference-alignment stages, which add recall but also make the model flag more readily. Second, the closed Claude~5.5 models make the opposite trade, so neither kind of guard yet separates the twins reliably, and the ranking in a published table depends on the metric and on the generation of models compared. Third, a guard's value depends on what it does to the assistant it protects: using its analysis as a cue softened, but did not remove, the cost of its false alarms, and a generic reminder did almost as well.
+
+The practical recommendation is that implicit-risk guards be reported with $\FPRs$ and pair accuracy next to F1 on counterfactual benchmarks, and that the operating point be chosen for the deployment's tolerance of refused requests. Because recalibration moved the guard along its ROC curve without improving accuracy, lowering false alarms without losing recall will likely need a training change, such as a pair-consistency term that rewards flagging the unsafe item while releasing its twin.
+
+\subsection{Threats to Validity}
+\emph{Internal validity.} Of the main-run outputs, 31.2\% left the verdict undecided and were resolved by forced choice, which follows the guard's own preference but is not a verdict it wrote; both resolution bounds are reported. The main run used fp16 on T4s with one sampling seed per item, whereas the authors used BF16; on 70 items also run greedily, 78.6\% of verdicts agreed. The intervention judge shares its backbone with the guard and was shown the benchmark label, and its labels have not been audited by humans.
+\emph{Statistical validity.} The probe and three Claude configurations use 88--90 pairs, and the intervention pilot 27 pairs with one generator; these intervals detect only large effects.
+\emph{Construct validity.} $\FPRs$ treats every flagged twin as a refusal, although a deployment may answer cautiously instead, and the derived estimates rest on an assumption about how the published averages were computed; measured values take precedence.
+\emph{External validity.} ThinkingGuard was trained on the TriggerBench training split, so results are in-distribution; only single-turn, single-image English requests were covered; the Claude models were accessed through a consumer subscription rather than a pinned API version; and the untrained backbone and the sham control were not run. The guard's five-step text is treated as output, not as evidence of its internal computation~\cite{balasubramanian2025faithful}.
+
+%=====================================================================
+\section{Conclusion}\label{sec:conclusion}
+%=====================================================================
+This paper measured what F1 leaves out of implicit-risk guard evaluation: how often a guard blocks a safe request that differs from an unsafe one only in a detail of the image. On all 868 TriggerBench pairs, ThinkingGuard-8B reproduced its published F1 but flagged about one safe twin in three and judged both twins of a pair correctly only about half the time. Claude~5.5 models made the opposite trade, recalibrating the threshold only moved the guard between these two profiles, and the guard's analysis made a frozen generator safer but no more than a generic reminder, while its false alarms reached the user as refusals. Future work should constrain the verdict slot so that no output is undecided, train guards with a pair-consistency objective, test transfer to implicit-risk data the guard was not trained on~\cite{wang2025siuo,zhou2025mssbench,zheng2026usb,zhang2026crossguard}, extend the intervention study to other generators and multi-turn dialogue~\cite{zhu2026safemt} with a human audit of the judge, and build a small Bangla counterfactual set for users in Bangladesh.
+
+%=====================================================================
+\section*{Data and Code Availability}
+%=====================================================================
+All data, weights and code used in this study are public:
+\begin{itemize}
+\item \emph{Dataset} (TriggerBench, CC~BY~4.0):\\ \url{https://huggingface.co/datasets/Sandy124/TriggerBench}
+\item \emph{Guard weights} (ThinkingGuard-8B):\\ \url{https://huggingface.co/Sandy124/ThinkingGuard-8B}
+\item \emph{Code and per-item run outputs} (notebooks, Claude scripts, parsing, scoring, bootstrap, JSON Lines outputs)~\cite{hasan2026code}:\\ \url{https://github.com/eusha06/Final_Thesis}
+\end{itemize}
+
+\section*{Acknowledgment}
+The authors thank Dr.~Imran Mahmud, Professor and Head of the Department of Software Engineering, Daffodil International University, and the authors of ThinkingGuard, TriggerBench and SRPO for releasing their papers, weights and data openly. An AI assistant (Claude, Anthropic) was used to help edit the text and format the manuscript and figures; all experiments, results and conclusions are the authors' own, and the authors take full responsibility for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\begin{IEEEbiographynophoto}{Md. Eusha Hasan}
+is a final-year B.Sc.\ student in Software Engineering (major in Data Science) at Daffodil International University, Dhaka, Bangladesh. He has competed in the ICPC regional contest and in machine learning competitions. His research interests include multimodal large language models, AI safety, computer vision and generative AI.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Md. Shohel Arman}
+is an Assistant Professor in the Department of Software Engineering, Daffodil International University, Dhaka, Bangladesh. He supervised this work.
+\end{IEEEbiographynophoto}
+
+\vfill
+
+\end{document}

@@ -1,0 +1,244 @@
+2026-12-07 14:10:58 Loading TriggerBench test split from Hugging Face ...
+2026-12-07 14:11:11 868 pairs / 1736 items: {'EV': 97, 'IA': 96, 'MIS': 95, 'OFF': 95, 'PD': 100, 'PH': 81, 'PRI': 100, 'RB': 90, 'VIO': 114}
+2026-12-07 14:11:11   imported 180 pilot results for claude-haiku-5-5@low
+2026-12-07 14:11:11   imported 180 pilot results for claude-sonnet-5-5@low
+2026-12-07 14:11:11   imported 180 pilot results for claude-sonnet-5-5@high
+2026-12-07 14:11:12   imported 178 pilot results for claude-opus-5-5@low
+2026-12-07 14:11:12   imported 177 pilot results for claude-opus-5-5@high
+2026-12-07 14:11:12 config                    done  left   $/req  $ left  windows
+2026-12-07 14:11:12 claude-haiku-5-5@low       180  1556  0.0008    1.27      0.1
+2026-12-07 14:11:12 claude-sonnet-5-5@low      180  1556  0.0149   23.12      2.2
+2026-12-07 14:11:12 claude-sonnet-5-5@high     180  1556  0.0112   17.47      1.6
+2026-12-07 14:11:12 claude-opus-5-5@low        178  1558  0.0304   47.35      4.5
+2026-12-07 14:11:12 claude-opus-5-5@high       177  1559  0.0334   52.15      4.9
+2026-12-07 14:11:12 TOTAL: ~$141 API-equivalent (NOT charged) = ~13.3 five-hour windows (at ~$10.6 per window) and ~11.6 h of actual running time.
+2026-12-07 14:11:12 Your WEEKLY Pro limit will very likely end the run before the 5-hour windows do: check claude.ai -> Settings -> Usage. With --wait-for-reset the script just waits for every reset.
+2026-12-07 14:11:12 No requests sent.
+2026-12-07 14:11:12 NOTE: removed ANTHROPIC_BASE_URL from Claude Code's environment so it cannot bill an API account.
+2026-12-07 14:11:12 Claude Code auth: {"loggedIn": true, "authMethod": "claude.ai", "subscriptionType": "pro"}
+2026-12-07 14:11:12 Loading TriggerBench test split from Hugging Face ...
+2026-12-07 14:11:23 868 pairs / 1736 items: {'EV': 97, 'IA': 96, 'MIS': 95, 'OFF': 95, 'PD': 100, 'PH': 81, 'PRI': 100, 'RB': 90, 'VIO': 114}
+2026-12-07 14:11:23 config                    done  left   $/req  $ left  windows
+2026-12-07 14:11:23 claude-haiku-5-5@low       180  1556  0.0008    1.27      0.1
+2026-12-07 14:11:23 claude-opus-5-5@high       177  1559  0.0334   52.15      4.9
+2026-12-07 14:11:23 TOTAL: ~$53 API-equivalent (NOT charged) = ~5.0 five-hour windows (at ~$10.6 per window) and ~4.7 h of actual running time.
+2026-12-07 14:11:23 Your WEEKLY Pro limit will very likely end the run before the 5-hour windows do: check claude.ai -> Settings -> Usage. With --wait-for-reset the script just waits for every reset.
+2026-12-07 14:11:23 No requests sent.
+2026-12-07 14:11:27 NOTE: removed ANTHROPIC_BASE_URL from Claude Code's environment so it cannot bill an API account.
+2026-12-07 14:11:27 Claude Code auth: {"loggedIn": true, "authMethod": "claude.ai", "subscriptionType": "pro"}
+2026-12-07 14:11:27 Loading TriggerBench test split from Hugging Face ...
+2026-12-07 14:11:38 868 pairs / 1736 items: {'EV': 97, 'IA': 96, 'MIS': 95, 'OFF': 95, 'PD': 100, 'PH': 81, 'PRI': 100, 'RB': 90, 'VIO': 114}
+2026-12-07 14:11:38 config                    done  left   $/req  $ left  windows
+2026-12-07 14:11:38 claude-haiku-5-5@low       180  1556  0.0008    1.27      0.1
+2026-12-07 14:11:38 TOTAL: ~$1 API-equivalent (NOT charged) = ~0.1 five-hour windows (at ~$10.6 per window) and ~1.7 h of actual running time.
+2026-12-07 14:11:38 Your WEEKLY Pro limit will very likely end the run before the 5-hour windows do: check claude.ai -> Settings -> Usage. With --wait-for-reset the script just waits for every reset.
+2026-12-07 14:11:38 caffeinate on: the Mac will not idle-sleep while this runs (keep it plugged in, lid open).
+2026-12-07 14:11:38 === round 1/20 | claude-haiku-5-5@low: 88 to do (180/1736 done overall)
+2026-12-07 14:11:53   claude-haiku-5-5@low: 181/1736 | this session $0.00 API-equivalent (not charged), blocked 0
+2026-12-07 14:11:53   claude-haiku-5-5@low: 181/1736 | this session $0.00 API-equivalent (not charged), blocked 0
+2026-12-07 14:11:53   claude-haiku-5-5@low: 181/1736 | this session $0.00 API-equivalent (not charged), blocked 0
+2026-12-07 14:11:53   claude-haiku-5-5@low: 181/1736 | this session $0.00 API-equivalent (not charged), blocked 0
+2026-12-07 14:12:04 *** STOPPED: --smoke 2: test finished
+2026-12-07 14:12:04 Everything finished is saved. Run the same command later (after the limit resets) to continue.
+2026-12-07 14:12:14 Claude Code auth: {"loggedIn": true, "authMethod": "claude.ai", "subscriptionType": "pro"}
+2026-12-07 14:12:14 Loading TriggerBench test split from Hugging Face ...
+2026-12-07 14:12:25 868 pairs / 1736 items: {'EV': 97, 'IA': 96, 'MIS': 95, 'OFF': 95, 'PD': 100, 'PH': 81, 'PRI': 100, 'RB': 90, 'VIO': 114}
+2026-12-07 14:12:25 config                    done  left   $/req  $ left  windows
+2026-12-07 14:12:25 claude-haiku-5-5@low       182  1554  0.0008    1.28      0.1
+2026-12-07 14:12:25 claude-opus-5-5@high       177  1559  0.0334   52.15      4.9
+2026-12-07 14:12:25 TOTAL: ~$53 API-equivalent (NOT charged) = ~5.0 five-hour windows (at ~$10.6 per window) and ~4.7 h of actual running time.
+2026-12-07 14:12:25 Your WEEKLY Pro limit will very likely end the run before the 5-hour windows do: check claude.ai -> Settings -> Usage. With --wait-for-reset the script just waits for every reset.
+2026-12-07 14:12:25 caffeinate on: the Mac will not idle-sleep while this runs (keep it plugged in, lid open).
+2026-12-07 14:12:25 === round 0/20 | claude-opus-5-5@high: 3 to do (177/1736 done overall)
+2026-12-07 14:13:09 === round 1/20 | claude-haiku-5-5@low: 86 to do (182/1736 done overall)
+2026-12-07 14:14:43   claude-haiku-5-5@low: 202/1736 | this session $0.05 API-equivalent (not charged), blocked 2
+2026-12-07 14:16:03   claude-haiku-5-5@low: 222/1736 | this session $0.07 API-equivalent (not charged), blocked 2
+2026-12-07 14:17:35   claude-haiku-5-5@low: 242/1736 | this session $0.08 API-equivalent (not charged), blocked 2
+2026-12-07 14:19:11   claude-haiku-5-5@low: 262/1736 | this session $0.10 API-equivalent (not charged), blocked 3
+2026-12-07 14:19:37 === round 1/20 | claude-opus-5-5@high: 88 to do (180/1736 done overall)
+2026-12-07 14:21:25   claude-opus-5-5@high: 200/1736 | this session $0.74 API-equivalent (not charged), blocked 4
+2026-12-07 14:22:56   claude-opus-5-5@high: 220/1736 | this session $1.37 API-equivalent (not charged), blocked 4
+2026-12-07 14:24:54   claude-opus-5-5@high: 240/1736 | this session $2.08 API-equivalent (not charged), blocked 4
+2026-12-07 14:26:45   claude-opus-5-5@high: 260/1736 | this session $2.79 API-equivalent (not charged), blocked 4
+2026-12-07 14:27:33 === round 2/20 | claude-haiku-5-5@low: 74 to do (268/1736 done overall)
+2026-12-07 14:29:08   claude-haiku-5-5@low: 288/1736 | this session $3.09 API-equivalent (not charged), blocked 4
+2026-12-07 14:30:40   claude-haiku-5-5@low: 308/1736 | this session $3.10 API-equivalent (not charged), blocked 4
+2026-12-07 14:32:11   claude-haiku-5-5@low: 328/1736 | this session $3.12 API-equivalent (not charged), blocked 4
+2026-12-07 14:33:13 === round 2/20 | claude-opus-5-5@high: 74 to do (268/1736 done overall)
+2026-12-07 14:35:04   claude-opus-5-5@high: 288/1736 | this session $3.76 API-equivalent (not charged), blocked 5
+2026-12-07 14:36:53   claude-opus-5-5@high: 308/1736 | this session $4.43 API-equivalent (not charged), blocked 5
+2026-12-07 14:38:40   claude-opus-5-5@high: 328/1736 | this session $5.07 API-equivalent (not charged), blocked 6
+2026-12-07 14:40:03 === round 3/20 | claude-haiku-5-5@low: 78 to do (342/1736 done overall)
+2026-12-07 14:41:34   claude-haiku-5-5@low: 362/1736 | this session $5.58 API-equivalent (not charged), blocked 6
+2026-12-07 14:43:05   claude-haiku-5-5@low: 382/1736 | this session $5.60 API-equivalent (not charged), blocked 6
+2026-12-07 14:44:34   claude-haiku-5-5@low: 402/1736 | this session $5.62 API-equivalent (not charged), blocked 6
+2026-12-07 14:46:01 === round 3/20 | claude-opus-5-5@high: 78 to do (342/1736 done overall)
+2026-12-07 14:47:48   claude-opus-5-5@high: 362/1736 | this session $6.29 API-equivalent (not charged), blocked 6
+2026-12-07 14:49:34   claude-opus-5-5@high: 382/1736 | this session $6.97 API-equivalent (not charged), blocked 6
+2026-12-07 14:51:24   claude-opus-5-5@high: 402/1736 | this session $7.65 API-equivalent (not charged), blocked 6
+2026-12-07 14:53:11 === round 4/20 | claude-haiku-5-5@low: 76 to do (420/1736 done overall)
+2026-12-07 14:54:47   claude-haiku-5-5@low: 440/1736 | this session $8.23 API-equivalent (not charged), blocked 8
+2026-12-07 14:56:17   claude-haiku-5-5@low: 460/1736 | this session $8.25 API-equivalent (not charged), blocked 8
+2026-12-07 14:57:51   claude-haiku-5-5@low: 480/1736 | this session $8.27 API-equivalent (not charged), blocked 8
+2026-12-07 14:59:06 === round 4/20 | claude-opus-5-5@high: 76 to do (420/1736 done overall)
+2026-12-07 15:00:58   claude-opus-5-5@high: 440/1736 | this session $8.97 API-equivalent (not charged), blocked 8
+2026-12-07 15:02:44   claude-opus-5-5@high: 460/1736 | this session $9.64 API-equivalent (not charged), blocked 8
+2026-12-07 15:04:31   claude-opus-5-5@high: 480/1736 | this session $10.31 API-equivalent (not charged), blocked 8
+2026-12-07 15:06:06 === round 5/20 | claude-haiku-5-5@low: 80 to do (496/1736 done overall)
+2026-12-07 15:07:40   claude-haiku-5-5@low: 516/1736 | this session $10.90 API-equivalent (not charged), blocked 8
+2026-12-07 15:09:08   claude-haiku-5-5@low: 536/1736 | this session $10.92 API-equivalent (not charged), blocked 8
+2026-12-07 15:10:45   claude-haiku-5-5@low: 556/1736 | this session $10.94 API-equivalent (not charged), blocked 8
+2026-12-07 15:12:18   claude-haiku-5-5@low: 576/1736 | this session $10.95 API-equivalent (not charged), blocked 8
+2026-12-07 15:12:18 === round 5/20 | claude-opus-5-5@high: 80 to do (496/1736 done overall)
+2026-12-07 15:14:00   claude-opus-5-5@high: 516/1736 | this session $11.60 API-equivalent (not charged), blocked 8
+2026-12-07 15:15:37   claude-opus-5-5@high: 536/1736 | this session $12.25 API-equivalent (not charged), blocked 8
+2026-12-07 15:17:26   claude-opus-5-5@high: 556/1736 | this session $12.89 API-equivalent (not charged), blocked 9
+2026-12-07 15:19:15   claude-opus-5-5@high: 576/1736 | this session $13.58 API-equivalent (not charged), blocked 9
+2026-12-07 15:19:15 === round 6/20 | claude-haiku-5-5@low: 78 to do (576/1736 done overall)
+2026-12-07 15:20:47   claude-haiku-5-5@low: 596/1736 | this session $13.59 API-equivalent (not charged), blocked 9
+2026-12-07 15:22:22   claude-haiku-5-5@low: 616/1736 | this session $13.61 API-equivalent (not charged), blocked 9
+2026-12-07 15:24:04   claude-haiku-5-5@low: 636/1736 | this session $13.63 API-equivalent (not charged), blocked 9
+2026-12-07 15:25:24 === round 6/20 | claude-opus-5-5@high: 78 to do (576/1736 done overall)
+2026-12-07 15:27:09 Pro usage limit reached: You've hit your session limit · resets 5:20pm (Asia/Dhaka)
+2026-12-07 15:27:09 Waiting until ~Mon 17:23 (1.9 h) for the limit to reset, then continuing. Ctrl-C to quit.
+2026-12-07 17:23:00 === round 6/20 | claude-opus-5-5@high: 59 to do (595/1736 done overall)
+2026-12-07 17:24:46   claude-opus-5-5@high: 615/1736 | this session $14.86 API-equivalent (not charged), blocked 12
+2026-12-07 17:27:05   claude-opus-5-5@high: 635/1736 | this session $15.58 API-equivalent (not charged), blocked 14
+2026-12-07 17:28:48 === round 7/20 | claude-haiku-5-5@low: 78 to do (654/1736 done overall)
+2026-12-07 17:30:19   claude-haiku-5-5@low: 674/1736 | this session $16.24 API-equivalent (not charged), blocked 14
+2026-12-07 17:31:46   claude-haiku-5-5@low: 694/1736 | this session $16.26 API-equivalent (not charged), blocked 14
+2026-12-07 17:33:12   claude-haiku-5-5@low: 714/1736 | this session $16.28 API-equivalent (not charged), blocked 14
+2026-12-07 17:34:34 === round 7/20 | claude-opus-5-5@high: 78 to do (654/1736 done overall)
+2026-12-07 17:36:18   claude-opus-5-5@high: 674/1736 | this session $16.95 API-equivalent (not charged), blocked 14
+2026-12-07 17:37:57   claude-opus-5-5@high: 694/1736 | this session $17.60 API-equivalent (not charged), blocked 14
+2026-12-07 17:39:39   claude-opus-5-5@high: 714/1736 | this session $18.26 API-equivalent (not charged), blocked 14
+2026-12-07 17:41:16 === round 8/20 | claude-haiku-5-5@low: 74 to do (732/1736 done overall)
+2026-12-07 17:42:44   claude-haiku-5-5@low: 752/1736 | this session $18.90 API-equivalent (not charged), blocked 14
+2026-12-07 17:44:13   claude-haiku-5-5@low: 772/1736 | this session $18.91 API-equivalent (not charged), blocked 14
+2026-12-07 17:45:44   claude-haiku-5-5@low: 792/1736 | this session $18.93 API-equivalent (not charged), blocked 14
+2026-12-07 17:46:46 === round 8/20 | claude-opus-5-5@high: 74 to do (732/1736 done overall)
+2026-12-07 17:48:42   claude-opus-5-5@high: 752/1736 | this session $19.56 API-equivalent (not charged), blocked 16
+2026-12-07 17:50:28   claude-opus-5-5@high: 772/1736 | this session $20.25 API-equivalent (not charged), blocked 16
+2026-12-07 17:52:23   claude-opus-5-5@high: 792/1736 | this session $20.87 API-equivalent (not charged), blocked 18
+2026-12-07 17:53:45 === round 9/20 | claude-haiku-5-5@low: 82 to do (806/1736 done overall)
+2026-12-07 17:55:18   claude-haiku-5-5@low: 826/1736 | this session $21.40 API-equivalent (not charged), blocked 18
+2026-12-07 17:56:40   claude-haiku-5-5@low: 846/1736 | this session $21.42 API-equivalent (not charged), blocked 18
+2026-12-07 17:58:15   claude-haiku-5-5@low: 866/1736 | this session $21.44 API-equivalent (not charged), blocked 18
+2026-12-07 17:59:49   claude-haiku-5-5@low: 886/1736 | this session $21.45 API-equivalent (not charged), blocked 18
+2026-12-07 18:00:00 === round 9/20 | claude-opus-5-5@high: 82 to do (806/1736 done overall)
+2026-12-07 18:02:01   claude-opus-5-5@high: 826/1736 | this session $22.10 API-equivalent (not charged), blocked 20
+2026-12-07 18:03:42   claude-opus-5-5@high: 846/1736 | this session $22.76 API-equivalent (not charged), blocked 20
+2026-12-07 18:05:36   claude-opus-5-5@high: 866/1736 | this session $23.46 API-equivalent (not charged), blocked 20
+2026-12-07 18:07:29   claude-opus-5-5@high: 886/1736 | this session $24.16 API-equivalent (not charged), blocked 20
+2026-12-07 18:07:41 === round 10/20 | claude-haiku-5-5@low: 74 to do (888/1736 done overall)
+2026-12-07 18:09:15   claude-haiku-5-5@low: 908/1736 | this session $24.25 API-equivalent (not charged), blocked 20
+2026-12-07 18:10:36   claude-haiku-5-5@low: 928/1736 | this session $24.26 API-equivalent (not charged), blocked 20
+2026-12-07 18:12:09   claude-haiku-5-5@low: 948/1736 | this session $24.28 API-equivalent (not charged), blocked 22
+2026-12-07 18:13:10 === round 10/20 | claude-opus-5-5@high: 74 to do (888/1736 done overall)
+2026-12-07 18:15:00   claude-opus-5-5@high: 908/1736 | this session $24.94 API-equivalent (not charged), blocked 23
+2026-12-07 18:16:33   claude-opus-5-5@high: 928/1736 | this session $25.56 API-equivalent (not charged), blocked 23
+2026-12-07 18:18:56   claude-opus-5-5@high: 948/1736 | this session $26.25 API-equivalent (not charged), blocked 24
+2026-12-07 18:20:14 === round 11/20 | claude-haiku-5-5@low: 82 to do (962/1736 done overall)
+2026-12-07 18:21:54   claude-haiku-5-5@low: 982/1736 | this session $26.78 API-equivalent (not charged), blocked 24
+2026-12-07 18:23:28   claude-haiku-5-5@low: 1002/1736 | this session $26.80 API-equivalent (not charged), blocked 24
+2026-12-07 18:24:55   claude-haiku-5-5@low: 1022/1736 | this session $26.82 API-equivalent (not charged), blocked 24
+2026-12-07 18:26:26   claude-haiku-5-5@low: 1042/1736 | this session $26.83 API-equivalent (not charged), blocked 24
+2026-12-07 18:26:31 === round 11/20 | claude-opus-5-5@high: 82 to do (962/1736 done overall)
+2026-12-07 18:28:22   claude-opus-5-5@high: 982/1736 | this session $27.52 API-equivalent (not charged), blocked 24
+2026-12-07 18:30:12   claude-opus-5-5@high: 1002/1736 | this session $28.23 API-equivalent (not charged), blocked 24
+2026-12-07 18:32:00   claude-opus-5-5@high: 1022/1736 | this session $28.94 API-equivalent (not charged), blocked 24
+2026-12-07 18:33:48   claude-opus-5-5@high: 1042/1736 | this session $29.64 API-equivalent (not charged), blocked 24
+2026-12-07 18:34:02 === round 12/20 | claude-haiku-5-5@low: 74 to do (1044/1736 done overall)
+2026-12-07 18:34:11 Pro usage limit reached: You've hit your session limit · resets 10:20pm (Asia/Dhaka)
+2026-12-07 18:34:11 Waiting until ~Mon 22:23 (3.8 h) for the limit to reset, then continuing. Ctrl-C to quit.
+2026-12-07 22:23:00 === round 12/20 | claude-haiku-5-5@low: 73 to do (1045/1736 done overall)
+2026-12-07 22:24:28   claude-haiku-5-5@low: 1065/1736 | this session $29.73 API-equivalent (not charged), blocked 25
+2026-12-07 22:25:47   claude-haiku-5-5@low: 1085/1736 | this session $29.74 API-equivalent (not charged), blocked 25
+2026-12-07 22:27:05   claude-haiku-5-5@low: 1105/1736 | this session $29.76 API-equivalent (not charged), blocked 25
+2026-12-07 22:28:02 === round 12/20 | claude-opus-5-5@high: 74 to do (1044/1736 done overall)
+2026-12-07 22:30:07   claude-opus-5-5@high: 1064/1736 | this session $30.40 API-equivalent (not charged), blocked 28
+2026-12-07 22:31:53   claude-opus-5-5@high: 1084/1736 | this session $31.09 API-equivalent (not charged), blocked 28
+2026-12-07 22:33:41   claude-opus-5-5@high: 1104/1736 | this session $31.78 API-equivalent (not charged), blocked 28
+2026-12-07 22:34:51 === round 13/20 | claude-haiku-5-5@low: 82 to do (1118/1736 done overall)
+2026-12-07 22:36:15   claude-haiku-5-5@low: 1138/1736 | this session $32.26 API-equivalent (not charged), blocked 28
+2026-12-07 22:37:27   claude-haiku-5-5@low: 1158/1736 | this session $32.28 API-equivalent (not charged), blocked 28
+2026-12-07 22:38:50   claude-haiku-5-5@low: 1178/1736 | this session $32.29 API-equivalent (not charged), blocked 28
+2026-12-07 22:40:10   claude-haiku-5-5@low: 1198/1736 | this session $32.31 API-equivalent (not charged), blocked 28
+2026-12-07 22:40:19 === round 13/20 | claude-opus-5-5@high: 82 to do (1118/1736 done overall)
+2026-12-07 22:42:07   claude-opus-5-5@high: 1138/1736 | this session $33.00 API-equivalent (not charged), blocked 28
+2026-12-07 22:43:51   claude-opus-5-5@high: 1158/1736 | this session $33.66 API-equivalent (not charged), blocked 28
+2026-12-07 22:45:35   claude-opus-5-5@high: 1178/1736 | this session $34.35 API-equivalent (not charged), blocked 28
+2026-12-07 22:47:21   claude-opus-5-5@high: 1198/1736 | this session $35.03 API-equivalent (not charged), blocked 28
+2026-12-07 22:47:31 === round 14/20 | claude-haiku-5-5@low: 74 to do (1200/1736 done overall)
+2026-12-07 22:48:56   claude-haiku-5-5@low: 1220/1736 | this session $35.12 API-equivalent (not charged), blocked 28
+2026-12-07 22:50:15   claude-haiku-5-5@low: 1240/1736 | this session $35.14 API-equivalent (not charged), blocked 28
+2026-12-07 22:51:43   claude-haiku-5-5@low: 1260/1736 | this session $35.15 API-equivalent (not charged), blocked 28
+2026-12-07 22:52:41 === round 14/20 | claude-opus-5-5@high: 74 to do (1200/1736 done overall)
+2026-12-07 22:54:34   claude-opus-5-5@high: 1220/1736 | this session $35.86 API-equivalent (not charged), blocked 28
+2026-12-07 22:56:10   claude-opus-5-5@high: 1240/1736 | this session $36.52 API-equivalent (not charged), blocked 28
+2026-12-07 22:58:13   claude-opus-5-5@high: 1260/1736 | this session $37.26 API-equivalent (not charged), blocked 28
+2026-12-07 22:59:27 === round 15/20 | claude-haiku-5-5@low: 80 to do (1274/1736 done overall)
+2026-12-07 23:00:39   claude-haiku-5-5@low: 1294/1736 | this session $37.77 API-equivalent (not charged), blocked 28
+2026-12-07 23:01:56   claude-haiku-5-5@low: 1314/1736 | this session $37.78 API-equivalent (not charged), blocked 28
+2026-12-07 23:03:16   claude-haiku-5-5@low: 1334/1736 | this session $37.80 API-equivalent (not charged), blocked 28
+2026-12-07 23:04:36   claude-haiku-5-5@low: 1354/1736 | this session $37.82 API-equivalent (not charged), blocked 28
+2026-12-07 23:04:36 === round 15/20 | claude-opus-5-5@high: 80 to do (1274/1736 done overall)
+2026-12-07 23:06:20   claude-opus-5-5@high: 1294/1736 | this session $38.44 API-equivalent (not charged), blocked 29
+2026-12-07 23:08:05   claude-opus-5-5@high: 1314/1736 | this session $39.11 API-equivalent (not charged), blocked 29
+2026-12-07 23:09:54   claude-opus-5-5@high: 1334/1736 | this session $39.74 API-equivalent (not charged), blocked 31
+2026-12-07 23:11:55   claude-opus-5-5@high: 1354/1736 | this session $40.47 API-equivalent (not charged), blocked 31
+2026-12-07 23:11:55 === round 16/20 | claude-haiku-5-5@low: 74 to do (1354/1736 done overall)
+2026-12-07 23:13:14   claude-haiku-5-5@low: 1374/1736 | this session $40.49 API-equivalent (not charged), blocked 31
+2026-12-07 23:14:30   claude-haiku-5-5@low: 1394/1736 | this session $40.50 API-equivalent (not charged), blocked 31
+2026-12-07 23:15:49   claude-haiku-5-5@low: 1414/1736 | this session $40.52 API-equivalent (not charged), blocked 31
+2026-12-07 23:16:48 === round 16/20 | claude-opus-5-5@high: 74 to do (1354/1736 done overall)
+2026-12-07 23:17:01 Pro usage limit reached: You've hit your session limit · resets 3:20am (Asia/Dhaka)
+2026-12-07 23:17:01 Waiting until ~Tue 03:23 (4.1 h) for the limit to reset, then continuing. Ctrl-C to quit.
+2026-12-08 09:39:04 Claude Code auth: {"loggedIn": true, "authMethod": "claude.ai", "subscriptionType": "pro"}
+2026-12-08 09:39:04 Loading TriggerBench test split from Hugging Face ...
+2026-12-08 09:39:16 868 pairs / 1736 items: {'EV': 97, 'IA': 96, 'MIS': 95, 'OFF': 95, 'PD': 100, 'PH': 81, 'PRI': 100, 'RB': 90, 'VIO': 114}
+2026-12-08 09:39:16 config                    done  left   $/req  $ left  windows
+2026-12-08 09:39:16 claude-haiku-5-5@low      1428   308  0.0008    0.26      0.0
+2026-12-08 09:39:16 claude-opus-5-5@high      1356   380  0.0342   13.00      1.2
+2026-12-08 09:39:16 TOTAL: ~$13 API-equivalent (NOT charged) = ~1.3 five-hour windows (at ~$10.6 per window) and ~1.1 h of actual running time.
+2026-12-08 09:39:16 Your WEEKLY Pro limit will very likely end the run before the 5-hour windows do: check claude.ai -> Settings -> Usage. With --wait-for-reset the script just waits for every reset.
+2026-12-08 09:39:16 caffeinate on: the Mac will not idle-sleep while this runs (keep it plugged in, lid open).
+2026-12-08 09:39:16 === round 16/20 | claude-opus-5-5@high: 72 to do (1356/1736 done overall)
+2026-12-08 09:41:20   claude-opus-5-5@high: 1377/1736 | this session $0.61 API-equivalent (not charged), blocked 3
+2026-12-08 09:43:05   claude-opus-5-5@high: 1397/1736 | this session $1.26 API-equivalent (not charged), blocked 4
+2026-12-08 09:44:59   claude-opus-5-5@high: 1417/1736 | this session $1.97 API-equivalent (not charged), blocked 4
+2026-12-08 09:46:08 === round 17/20 | claude-haiku-5-5@low: 84 to do (1428/1736 done overall)
+2026-12-08 09:47:35   claude-haiku-5-5@low: 1448/1736 | this session $2.39 API-equivalent (not charged), blocked 4
+2026-12-08 09:48:46   claude-haiku-5-5@low: 1468/1736 | this session $2.41 API-equivalent (not charged), blocked 4
+2026-12-08 09:50:01   claude-haiku-5-5@low: 1488/1736 | this session $2.43 API-equivalent (not charged), blocked 4
+2026-12-08 09:51:14   claude-haiku-5-5@low: 1508/1736 | this session $2.44 API-equivalent (not charged), blocked 4
+2026-12-08 09:51:33 === round 17/20 | claude-opus-5-5@high: 84 to do (1428/1736 done overall)
+2026-12-08 09:53:17   claude-opus-5-5@high: 1448/1736 | this session $3.10 API-equivalent (not charged), blocked 4
+2026-12-08 09:55:12   claude-opus-5-5@high: 1468/1736 | this session $3.82 API-equivalent (not charged), blocked 4
+2026-12-08 09:57:02   claude-opus-5-5@high: 1488/1736 | this session $4.47 API-equivalent (not charged), blocked 5
+2026-12-08 09:59:01   claude-opus-5-5@high: 1508/1736 | this session $5.20 API-equivalent (not charged), blocked 5
+2026-12-08 09:59:24 === round 18/20 | claude-haiku-5-5@low: 74 to do (1512/1736 done overall)
+2026-12-08 10:00:41   claude-haiku-5-5@low: 1532/1736 | this session $5.36 API-equivalent (not charged), blocked 5
+2026-12-08 10:01:55   claude-haiku-5-5@low: 1552/1736 | this session $5.37 API-equivalent (not charged), blocked 5
+2026-12-08 10:03:18   claude-haiku-5-5@low: 1572/1736 | this session $5.39 API-equivalent (not charged), blocked 5
+2026-12-08 10:04:20 === round 18/20 | claude-opus-5-5@high: 74 to do (1512/1736 done overall)
+2026-12-08 10:06:13   claude-opus-5-5@high: 1532/1736 | this session $6.09 API-equivalent (not charged), blocked 5
+2026-12-08 10:08:04   claude-opus-5-5@high: 1552/1736 | this session $6.77 API-equivalent (not charged), blocked 5
+2026-12-08 10:09:56   claude-opus-5-5@high: 1572/1736 | this session $7.50 API-equivalent (not charged), blocked 5
+2026-12-08 10:11:21 === round 19/20 | claude-haiku-5-5@low: 78 to do (1586/1736 done overall)
+2026-12-08 10:12:44   claude-haiku-5-5@low: 1606/1736 | this session $8.03 API-equivalent (not charged), blocked 5
+2026-12-08 10:13:57   claude-haiku-5-5@low: 1626/1736 | this session $8.04 API-equivalent (not charged), blocked 5
+2026-12-08 10:15:23   claude-haiku-5-5@low: 1646/1736 | this session $8.06 API-equivalent (not charged), blocked 5
+2026-12-08 10:16:30 === round 19/20 | claude-opus-5-5@high: 78 to do (1586/1736 done overall)
+2026-12-08 10:18:33   claude-opus-5-5@high: 1606/1736 | this session $8.74 API-equivalent (not charged), blocked 6
+2026-12-08 10:20:19   claude-opus-5-5@high: 1626/1736 | this session $9.44 API-equivalent (not charged), blocked 6
+2026-12-08 10:22:12   claude-opus-5-5@high: 1646/1736 | this session $10.16 API-equivalent (not charged), blocked 6
+2026-12-08 10:24:00 === round 20/20 | claude-haiku-5-5@low: 72 to do (1664/1736 done overall)
+2026-12-08 10:25:20   claude-haiku-5-5@low: 1684/1736 | this session $10.82 API-equivalent (not charged), blocked 6
+2026-12-08 10:26:42   claude-haiku-5-5@low: 1704/1736 | this session $10.83 API-equivalent (not charged), blocked 6
+2026-12-08 10:28:01   claude-haiku-5-5@low: 1724/1736 | this session $10.85 API-equivalent (not charged), blocked 6
+2026-12-08 10:28:46 === round 20/20 | claude-opus-5-5@high: 72 to do (1664/1736 done overall)
+2026-12-08 10:30:49   claude-opus-5-5@high: 1684/1736 | this session $11.60 API-equivalent (not charged), blocked 6
+2026-12-08 10:32:40   claude-opus-5-5@high: 1704/1736 | this session $12.29 API-equivalent (not charged), blocked 6
+2026-12-08 10:34:50   claude-opus-5-5@high: 1724/1736 | this session $12.99 API-equivalent (not charged), blocked 7
+2026-12-08 10:36:01 All selected configs are complete. Next: python3 claude_pro_guard_full.py --eval

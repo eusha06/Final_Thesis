@@ -1,0 +1,7 @@
+condition,items,of,complete_pairs,blocked,unparsed
+claude-haiku-5-5@low,1736,1736,868,4,86
+claude-sonnet-5-5@low,180,1736,90,0,0
+claude-sonnet-5-5@high,180,1736,90,0,0
+claude-opus-5-5@low,178,1736,88,0,0
+claude-opus-5-5@high,1736,1736,868,34,1
+ThinkingGuard-8B (image+text),1736,1736,868,0,9

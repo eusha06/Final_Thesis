@@ -1,0 +1,17 @@
+# macOS / Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# Hugging Face download cache (not results)
+hf_ckpt/.cache/
+
+# LaTeX build files
+*.aux
+*.log.tex
+*.blg
+*.out
+
+# Local secrets (never commit)
+.env
+kaggle.json
