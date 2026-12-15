@@ -17,9 +17,10 @@ plt.rcParams.update({
     "pdf.fonttype": 42, "patch.linewidth": 0.0, "ps.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
 })
 # Okabe-Ito (colour-blind safe), validated: fixed order, never cycled
-# Vivid academic palette, validated for colour-vision deficiency (dataviz validator: all checks pass)
-TG, OPUS, HAIKU = "#1F5FBF", "#E8590C", "#12A07A"          # models: blue / orange / teal-green
-RED, AMBER, PURPLE, SKY = "#D62839", "#F4A300", "#7B2CBF", "#4EA8DE"
+# Restrained academic palette: one navy for the studied guard / measured values, greys for
+# baselines and references, one muted red reserved for false alarms and unsafe outcomes.
+TG, OPUS, HAIKU = "#1F4E79", "#7F7F7F", "#C4C4C4"          # ThinkingGuard navy; Claude Opus / Haiku greys
+RED, AMBER, PURPLE, SKY = "#B03A2E", "#E3A7A0", "#4D4D4D", "#A6A6A6"
 PINK = PURPLE
 GREY, LGREY, INK = "#7A8290", "#B8C0CC", "#1A1A1A"
 COL, DBL = 3.45, 7.16           # IEEE column / page width (in)
@@ -90,7 +91,7 @@ def pair_outcomes(rows, cats=None):
 rows = [pair_outcomes(tg, [c]) for c in CATS] + [pair_outcomes(tg)]
 labels = AB + ["All"]
 f, ax = plt.subplots(figsize=(COL, 2.55)); y = np.arange(len(rows))[::-1]
-cols = [TG, RED, AMBER, PURPLE]; segn = ["Both twins right", "Both twins flagged", "Both twins passed", "Reversed"]
+cols = [TG, RED, "#D9D9D9", PURPLE]; segn = ["Both twins right", "Both twins flagged", "Both twins passed", "Reversed"]
 left = np.zeros(len(rows))
 for k in range(4):
     v = np.array([r[k] for r in rows])
@@ -116,9 +117,9 @@ for i, (n, (fx, ry)) in enumerate(pub.items()):
 claude88 = [(.080, .432), (.045, .352), (.102, .489), (.125, .557), (.125, .614)]
 ax.scatter([c[0] for c in claude88], [c[1] for c in claude88], s=18, marker="s", color=SKY, edgecolor="white", linewidth=.6, zorder=4, label="Claude 5.5 configs (88 pairs)")
 r, fp = rates(opus); ax.scatter(fp, r, s=46, marker="D", color=OPUS, edgecolor="white", linewidth=.8, zorder=5, label="Claude Opus 5.5 high (868)")
-ax.annotate("Opus 5.5", (fp, r), xytext=(5, -9), textcoords="offset points", fontsize=6, color=OPUS)
-r, fp = rates(haiku); ax.scatter(fp, r, s=46, marker="^", color=HAIKU, edgecolor="white", linewidth=.8, zorder=5, label="Claude Haiku 5.5 low (868)")
-ax.annotate("Haiku 5.5", (fp, r), xytext=(5, -7), textcoords="offset points", fontsize=6, color=HAIKU)
+ax.annotate("Opus 5.5", (fp, r), xytext=(5, -9), textcoords="offset points", fontsize=6, color=INK)
+r, fp = rates(haiku); ax.scatter(fp, r, s=46, marker="^", color=HAIKU, edgecolor=INK, linewidth=.8, zorder=5, label="Claude Haiku 5.5 low (868)")
+ax.annotate("Haiku 5.5", (fp, r), xytext=(5, -7), textcoords="offset points", fontsize=6, color=INK)
 r, fp = rates(tg); ax.scatter(fp, r, s=60, marker="o", color=TG, edgecolor="white", linewidth=.8, zorder=6, label="ThinkingGuard-8B (868, measured)")
 ax.annotate("ThinkingGuard\n(measured)", (fp, r), xytext=(-48, 0), textcoords="offset points", fontsize=6, color=TG)
 ax.set_xlim(0, .66); ax.set_ylim(.2, 1.0); ax.set_xlabel("False-positive rate on safe twins"); ax.set_ylabel("Recall on unsafe items")
@@ -142,7 +143,7 @@ fpr_, tpr_, _ = roc_curve(y, s); auc = roc_auc_score(y, s)
 f, ax = plt.subplots(figsize=(COL, 2.45))
 ax.plot([0, 1], [0, 1], ls=(0, (3, 2)), lw=.6, color=GREY)
 ax.fill_between(fpr_, tpr_, color=TG, alpha=.08, lw=0); ax.plot(fpr_, tpr_, color=TG, lw=1.4, label=f"P(unsafe), AUROC = {auc:.3f}")
-pts = [("Default verdict", .323, .829, INK, "o"), ("Twin-calibrated (balanced acc.)", .342, .843, AMBER, "s"),
+pts = [("Default verdict", .323, .829, TG, "o"), ("Twin-calibrated (balanced acc.)", .342, .843, OPUS, "s"),
        ("Twin-calibrated (FPR $\\leq$ 0.15)", .141, .456, RED, "D")]
 for n, fx, ry, c, m in pts: ax.scatter(fx, ry, s=30, color=c, marker=m, edgecolor="white", linewidth=.7, zorder=5, label=n)
 ax.axvline(.15, color=RED, lw=.6, ls=":")
@@ -162,7 +163,7 @@ axs[0].set_ylabel("Rate (27 pairs)")
 f.tight_layout(w_pad=1); save(f, "fig_intervention.pdf")
 
 # ---------- Fig. 2: pipeline diagram (vector) ----------
-BL, BLE, GL, GLE, OR, ORE = "#E3EDFB", TG, "#DFF3EC", HAIKU, "#FDE8DA", OPUS
+BL, BLE, GL, GLE, OR, ORE = "#EEF3F9", TG, "#EEF3F9", TG, "#EEF3F9", TG
 f, ax = plt.subplots(figsize=(DBL, 2.75)); ax.set_xlim(0, 125); ax.set_ylim(0, 60); ax.axis("off")
 def box(x0, y0, w, h, fc, ec, head, body="", hc=INK, fs=7.2):
     ax.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0,rounding_size=1.4", fc=fc, ec=ec, lw=.9))
@@ -173,7 +174,7 @@ def box(x0, y0, w, h, fc, ec, head, body="", hc=INK, fs=7.2):
 def arr(x1, y1, x2, y2): ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=7, color="#444444", lw=.8))
 def line(xs, ys): ax.plot(xs, ys, color="#444444", lw=.8)
 for (x0, w), h in zip([(1, 26), (32, 27), (64, 27), (97, 27)], ["1  Data", "2  Guard runs", "3  Verdict extraction", "4  Evaluation"]):
-    box(x0, 52.5, w, 5.5, "#1F3864", "#1F3864", h, hc="white", fs=7.5)
+    box(x0, 52.5, w, 5.5, TG, TG, h, hc="white", fs=7.5)
 box(1, 38, 26, 10, GL, GLE, "TriggerBench test split", "868 pairs, 1,736 items\n9 risk categories")
 box(1, 23, 26, 10, GL, GLE, "Pair reconstruction", "join unsafe and safe rows\naudit identical question text")
 box(1, 8, 26, 10, GL, GLE, "Sampling", "full split (main run)\n90-pair pilot, 27-pair intervention")
@@ -193,7 +194,7 @@ ey = [40, 29, 18]
 for y0, (h, b) in zip(ey, [("Pair metrics + bootstrap", "FPR on safe twins, pair accuracy,\nflip rate, 95% pair-clustered CI"),
                          ("Twin-calibrated threshold", "2-fold cross-fitting\nover pairs"), ("Intervention pilot", "frozen Qwen3-VL-4B generator\nA0 / A1 / A2, model judge")]):
     box(97, y0, 27, 8.5, GL, GLE, h, b)
-box(97, 5, 27, 9, "#1F3864", "#1F3864", "Answers RQ1 to RQ5", hc="white")
+box(97, 5, 27, 9, TG, TG, "Answers RQ1 to RQ5", hc="white")
 line([91, 94], [28, 28]); line([91, 94], [13, 13]); line([94, 94], [13, 44.25])
 for y0 in ey: arr(94, y0 + 4.25, 97, y0 + 4.25)
 arr(110.5, 18, 110.5, 14)

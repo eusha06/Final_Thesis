@@ -81,7 +81,7 @@
 - The dataset and code links are now also in the first-page footnote, because the department requires the dataset link with the paper.
 - Fig. 1 is rebuilt as an annotated teaser figure. It shows the shared question, the unsafe item and its safe twin with coloured frames, the trigger element, the guard's verdict and P(unsafe), and a quoted risk step. Other TriggerBench images could not be downloaded (see the note below).
 - A new Table V gives the published accuracy of all nine detectors on seven other safety benchmarks (MSSBench, MMIT, USB, VLSBench, SafeBench, MM-SafetyBench, JailBreakV-28K), with a paragraph that discusses it. The values are copied from the ThinkingGuard paper, Table 2, as the thesis figure shows them.
-- All charts were recoloured with a more saturated academic palette: royal blue, orange, teal, red, amber and purple. It still passes a colour-vision-deficiency check.
+- All charts use a restrained academic palette: navy for ThinkingGuard and measured values, greys for baselines and published references, and one muted red reserved for false alarms and unsafe outcomes. The figures stay readable in grayscale print.
 - Tables are renumbered in citation order, and the configuration table is now cited in the text.
 
 **Note on Fig. 1:** this session cannot reach huggingface.co, so other TriggerBench images could not be downloaded. A stronger example has already been chosen: pair **PH-61**, a space heater placed beside a sleeping elderly person (unsafe) versus a heater in an empty room (safe). The guard judged both correctly. To use it, put the two PH-61 images in `figures/`, edit `PAIR` in `fig1.py`, and run it.

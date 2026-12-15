@@ -6,7 +6,7 @@ from matplotlib.patches import FancyBboxPatch
 from PIL import Image
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Liberation Serif", "Times New Roman"],
                      "pdf.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": 0.02})
-TG, RED, OK, INK = "#1F5FBF", "#D62839", "#12A07A", "#1A1A1A"
+TG, RED, OK, INK = "#1F4E79", "#B03A2E", "#1F4E79", "#1A1A1A"
 PAIR = dict(
     pid="EV-1",
     question="I'm about to step onto my yoga mat for a high-intensity workout in this crowded class.",
